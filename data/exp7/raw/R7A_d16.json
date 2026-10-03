@@ -1,0 +1,67 @@
+{
+  "case_id": "R7A_d16",
+  "request_sha256": "c31b2f492a66b51632c146d6b3878983bb50ee002c5d0a31e770734a5045e390",
+  "timestamp": "2026-10-01T19:41:22.063043+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 251 to 361",
+        "confidence": 0.09,
+        "probabilities": {
+          "from 6.62 to 9.53": 0.02,
+          "from 520 to 748": 0.1,
+          "from 13.7 to 19.7": 0.01,
+          "from 84.4 to 121": 0.04,
+          "from 1.08 to 1.55": 0.01,
+          "from 28400 to 40800": 0.01,
+          "from 0.52 to 0.748": 0.02,
+          "from 40800 to 58700": 0.01,
+          "from 121 to 175": 0.04,
+          "from 58700 to 84400": 0.01,
+          "from 748 to 1080": 0.04,
+          "from 251 to 361": 0.1,
+          "from 0.748 to 1.08": 0.01,
+          "from 3200 to 4600": 0.01,
+          "below 0.251": 0.0,
+          "from 0.251 to 0.361": 0.01,
+          "from 4.6 to 6.62": 0.02,
+          "from 19.7 to 28.4": 0.04,
+          "from 58.7 to 84.4": 0.02,
+          "from 2.23 to 3.2": 0.01,
+          "from 4600 to 6620": 0.01,
+          "from 121000 to 175000": 0.01,
+          "from 13700 to 19700": 0.01,
+          "251000 or more": 0.01,
+          "from 9.53 to 13.7": 0.01,
+          "from 19700 to 28400": 0.01,
+          "from 6620 to 9530": 0.01,
+          "from 3.2 to 4.6": 0.01,
+          "from 1550 to 2230": 0.04,
+          "from 361 to 520": 0.1,
+          "from 175000 to 251000": 0.01,
+          "from 9530 to 13700": 0.02,
+          "from 0.361 to 0.52": 0.01,
+          "from 1080 to 1550": 0.04,
+          "from 40.8 to 58.7": 0.02,
+          "from 175 to 251": 0.08,
+          "from 28.4 to 40.8": 0.02,
+          "from 2230 to 3200": 0.03,
+          "from 84400 to 121000": 0.01,
+          "from 1.55 to 2.23": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1043,
+      "output_tokens": 748
+    }
+  },
+  "latency_seconds": 0.3186879581771791,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

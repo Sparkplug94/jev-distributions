@@ -1,0 +1,67 @@
+{
+  "case_id": "RC2_d03",
+  "request_sha256": "0dd846e673f536a46d7b38107b4529e837697dac83787d14699f11a8acdd4337",
+  "timestamp": "2026-10-01T19:49:31.011785+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 635 to 808",
+        "confidence": 0.29,
+        "probabilities": {
+          "from 10.6 to 13.4": 0.01,
+          "from 13.4 to 17.1": 0.0,
+          "from 6.52 to 8.29": 0.01,
+          "from 8990 to 11400": 0.0,
+          "from 57 to 72.5": 0.05,
+          "from 1310 to 1660": 0.02,
+          "from 23600 to 30000": 0.0,
+          "from 14600 to 18500": 0.0,
+          "from 2690 to 3430": 0.0,
+          "from 190 to 242": 0.01,
+          "from 1030 to 1310": 0.02,
+          "from 5.12 to 6.52": 0.02,
+          "from 499 to 635": 0.1,
+          "from 635 to 808": 0.32,
+          "from 4360 to 5550": 0.0,
+          "from 5550 to 7070": 0.01,
+          "below 3.16": 0.01,
+          "from 35.2 to 44.8": 0.01,
+          "30000 or more": 0.0,
+          "from 11400 to 14600": 0.0,
+          "from 3430 to 4360": 0.0,
+          "from 2120 to 2690": 0.01,
+          "from 17.1 to 21.7": 0.0,
+          "from 18500 to 23600": 0.0,
+          "from 3.16 to 4.02": 0.01,
+          "from 21.7 to 27.7": 0.01,
+          "from 4.02 to 5.12": 0.0,
+          "from 149 to 190": 0.02,
+          "from 27.7 to 35.2": 0.01,
+          "from 92.3 to 117": 0.03,
+          "from 308 to 392": 0.03,
+          "from 392 to 499": 0.06,
+          "from 8.29 to 10.6": 0.01,
+          "from 808 to 1030": 0.02,
+          "from 117 to 149": 0.01,
+          "from 72.5 to 92.3": 0.01,
+          "from 44.8 to 57": 0.06,
+          "from 7070 to 8990": 0.0,
+          "from 242 to 308": 0.11,
+          "from 1660 to 2120": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 963,
+      "output_tokens": 722
+    }
+  },
+  "latency_seconds": 0.11348087480291724,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "case_id": "B1_d04",
+  "request_sha256": "d2209f0c419c09d64dc2c626ddd556c1552538ff72a9eea4e6b0b712dd7175a3",
+  "timestamp": "2026-09-30T11:55:51.223975+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "Level j = 0",
+        "confidence": 0.34,
+        "probabilities": {
+          "Level j = 2": 0.14,
+          "Level j = 6": 0.03,
+          "Level j = 0": 0.45,
+          "Level j = 4": 0.06,
+          "Level j = 1": 0.1,
+          "Level j = 3": 0.19,
+          "Level j = 5": 0.03
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 400,
+      "output_tokens": 98
+    }
+  },
+  "latency_seconds": 0.1940716669196263,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

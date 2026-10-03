@@ -1,0 +1,77 @@
+{
+  "case_id": "X1_d02",
+  "request_sha256": "931642f676aa5c562b695e298d9980fb687fa76581a741e920aa76ab978b0ff3",
+  "timestamp": "2026-09-30T11:55:59.737319+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 15 to 18 s",
+        "confidence": 0.51,
+        "probabilities": {
+          "from 102 to 105 s": 0.0,
+          "from 42 to 45 s": 0.01,
+          "from 15 to 18 s": 0.53,
+          "from 78 to 81 s": 0.0,
+          "from 33 to 36 s": 0.01,
+          "from 96 to 99 s": 0.0,
+          "from 66 to 69 s": 0.01,
+          "from 18 to 21 s": 0.02,
+          "from 81 to 84 s": 0.0,
+          "from 6 to 9 s": 0.01,
+          "from 123 to 126 s": 0.01,
+          "from 69 to 72 s": 0.0,
+          "from 132 to 135 s": 0.0,
+          "from 75 to 78 s": 0.01,
+          "from 129 to 132 s": 0.0,
+          "from 27 to 30 s": 0.0,
+          "from 30 to 33 s": 0.01,
+          "from 117 to 120 s": 0.01,
+          "from 120 to 123 s": 0.0,
+          "from 84 to 87 s": 0.0,
+          "from 87 to 90 s": 0.0,
+          "from 63 to 66 s": 0.01,
+          "from 12 to 15 s": 0.18000000000000002,
+          "from 72 to 75 s": 0.0,
+          "from 36 to 39 s": 0.0,
+          "from 105 to 108 s": 0.01,
+          "from 9 to 12 s": 0.04,
+          "from 48 to 51 s": 0.0,
+          "from 21 to 24 s": 0.01,
+          "from 57 to 60 s": 0.01,
+          "from 126 to 129 s": 0.0,
+          "from 51 to 54 s": 0.0,
+          "from 60 to 63 s": 0.0,
+          "from 141 to 144 s": 0.0,
+          "from 114 to 117 s": 0.01,
+          "from 99 to 102 s": 0.0,
+          "from 24 to 27 s": 0.01,
+          "from 0 to 3 s": 0.02,
+          "from 108 to 111 s": 0.0,
+          "from 93 to 96 s": 0.0,
+          "from 3 to 6 s": 0.01,
+          "from 45 to 48 s": 0.0,
+          "from 54 to 57 s": 0.01,
+          "from 39 to 42 s": 0.0,
+          "from 111 to 114 s": 0.0,
+          "from 90 to 93 s": 0.0,
+          "from 135 to 138 s": 0.0,
+          "from 144 to 147 s": 0.0,
+          "147 s or more": 0.03,
+          "from 138 to 141 s": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1027,
+      "output_tokens": 796
+    }
+  },
+  "latency_seconds": 0.2355710829142481,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

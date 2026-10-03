@@ -1,0 +1,45 @@
+{
+  "case_id": "B2_d00_forward",
+  "request_sha256": "9557fb4b39fc5bbc9d0e35f7d989ecfadb06df8a1e6a4f1c9c94adc7d0142d6c",
+  "timestamp": "2026-09-30T12:03:56.356491+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "action": {
+        "type": "choice",
+        "choice": "x: The variable x.",
+        "confidence": 0.18,
+        "probabilities": {
+          "subtract: Subtract: a-b.": 0.2,
+          "power: Power: a^b.": 0.01,
+          "add: Add two real expressions: a+b.": 0.02,
+          "sqrt: Square root: sqrt(a).": 0.01,
+          "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": 0.0,
+          "new_positive_parameter: Introduce a new positive real parameter.": 0.11,
+          "two: Constant 2.": 0.0,
+          "one: Constant 1.": 0.0,
+          "multiply: Multiply: a*b.": 0.18,
+          "divide: Divide: a/b.": 0.08,
+          "square: Square: a^2.": 0.02,
+          "log: Natural logarithm: log(a).": 0.0,
+          "factorial: Factorial of a nonnegative integer expression: a!.": 0.0,
+          "negate: Negation: -a.": 0.01,
+          "x: The variable x.": 0.24000000000000002,
+          "exp: Exponential: exp(a).": 0.0,
+          "new_real_parameter: Introduce a new signed real parameter.": 0.11,
+          "zero: Constant 0.": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1033,
+      "output_tokens": 305
+    }
+  },
+  "latency_seconds": 0.1736810830188915,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

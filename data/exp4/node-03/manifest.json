@@ -1,0 +1,2981 @@
+{
+  "model": "jev-1.13.0",
+  "experiment": "exp4 grammar",
+  "step": "node-03",
+  "cases": [
+    {
+      "id": "G1_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A dilute classical ideal gas is in thermal equilibrium at T = 356.71 K, with no bulk flow. Each particle has mass 40 atomic mass units. I select one particle uniformly from the gas.\nQuestion: What is its signed x component of velocity, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "1fbcb1d03c0d0c66df0a3a6ee34f0db95cdf228a40f3db65971f72fd63922c86"
+    },
+    {
+      "id": "G1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A dilute classical ideal gas is in thermal equilibrium at T = 356.71 K, with no bulk flow. Each particle has mass 40 atomic mass units. I select one particle uniformly from the gas.\nQuestion: What is its signed x component of velocity, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(square(?[Real]))\nYour choices so far: exp, square.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "adfecad13aebeace1b97339a4a7613accc74b3cab276275a88db045bc39cc901"
+    },
+    {
+      "id": "G2_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A dilute classical gas has local temperature 586.69 K and flows with mean velocity -77.242 m/s along the x axis. Its particles have mass 4 atomic mass units.\nQuestion: What signed x velocity does a randomly selected particle have in the laboratory frame, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(square(?[Real]))\nYour choices so far: exp, square.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "f7cd438a90f84107b7c729c98817a4585e5ecc31c4f8a44a638c4c6eb986c21a"
+    },
+    {
+      "id": "G2_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A dilute classical gas has local temperature 586.69 K and flows with mean velocity -77.242 m/s along the x axis. Its particles have mass 4 atomic mass units.\nQuestion: What signed x velocity does a randomly selected particle have in the laboratory frame, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "92a67661b0c311275d024885646721f2b71045c2e4e6a43e3d2c0969e06bd2ea"
+    },
+    {
+      "id": "G3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A classical bead is in thermal equilibrium at 303.6 K in a one-dimensional harmonic trap with potential U(x) = kappa*x^2/2 and kappa = 0.017942 pN/nm. The trap center is x = 0, and other forces are negligible.\nQuestion: What is the bead's signed displacement x, in nm, in a randomly timed equilibrium observation?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in nm.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(square(?[Real]))\nYour choices so far: exp, square.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "3161404805367260c9f179ffc2e537ca6045d14f1a3eb3291566472f3cb0c3ee"
+    },
+    {
+      "id": "G4_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A tracer starts at x = 0 and undergoes ideal diffusion on an unbounded line, with diffusion coefficient 0.91535 square micrometers/s and no drift.\nQuestion: At time 1.7225 s, what is its signed position x, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "35897af1bd218b6e67f962a0248d08f55c34824148585efb81bff922cd1241b5"
+    },
+    {
+      "id": "G4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A tracer starts at x = 0 and undergoes ideal diffusion on an unbounded line, with diffusion coefficient 0.91535 square micrometers/s and no drift.\nQuestion: At time 1.7225 s, what is its signed position x, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "e286126f133b6abd2013a7ed117d4ee30c20596e089fcbe9835f8ebd61e09b7e"
+    },
+    {
+      "id": "G5_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "I am one atom of mass 20 atomic mass units in a large, dilute classical gas equilibrated with a reservoir at 465.02 degrees Celsius. The gas has no overall motion. Ignore gravity.\nQuestion: If you observe me at a random instant, what is my signed velocity along the vertical axis, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(square(?[Real]))\nYour choices so far: exp, square.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "511ac152495fe02ac34db7b966117685eeb95d9d0c756bdf4d5aa41671bfbff1"
+    },
+    {
+      "id": "G5_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "I am one atom of mass 20 atomic mass units in a large, dilute classical gas equilibrated with a reservoir at 465.02 degrees Celsius. The gas has no overall motion. Ignore gravity.\nQuestion: If you observe me at a random instant, what is my signed velocity along the vertical axis, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "ed725c07745c43d367ff65f8ed17420e843270444222773be27336bedf4507c1"
+    },
+    {
+      "id": "L1_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An isolated transition emits around frequency 735.5 THz with half width at half maximum 7.4532 MHz, due solely to exponential decay of the excited state. A photon is randomly selected from this line.\nQuestion: What is its frequency detuning from the line center, in MHz?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in MHz.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "9f5064d2f35cb840d69cc588dda3af791c3d242912ff00a0a40e32806f5f3d11"
+    },
+    {
+      "id": "L1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An isolated transition emits around frequency 735.5 THz with half width at half maximum 7.4532 MHz, due solely to exponential decay of the excited state. A photon is randomly selected from this line.\nQuestion: What is its frequency detuning from the line center, in MHz?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in MHz.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "d00e21a77c18e96ac516dd9599802034bc9bd09eda44c8d143c5815d4ae04361"
+    },
+    {
+      "id": "L2_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An atom's excited-state population decays exponentially with lifetime 14.746 ns. Its transition frequency is 417.88 THz, and there is no pure dephasing.\nQuestion: For one emitted photon, what is the frequency detuning from the transition frequency, in MHz?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in MHz.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "2c3f17ade186b060ccae64707524f40aacfc180f942c03fbe49ed35faaa3e550"
+    },
+    {
+      "id": "L3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An isolated emission line has center -14.033 MHz above a reference laser and half width at half maximum 6.8364 MHz. Its broadening comes solely from an exponentially decaying excited state.\nQuestion: For a randomly selected emitted photon, what is its frequency relative to the reference laser, in MHz?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in MHz.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "cbfff4203df0e975e2367b055a6cf354459ede4d63e48a58e66a3ce2a4d1a888"
+    },
+    {
+      "id": "L4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Photons are emitted by an isolated transition with exponential excited-state decay. The spectral line has full width at half maximum 16.778 MHz.\nQuestion: What is the signed detuning, in MHz, of one randomly selected photon from the line center?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in MHz.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "2021010e575cfeff6cebad520de1539fef0954fe706491a8a231a35bf6fc2ad8"
+    },
+    {
+      "id": "L5_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A photon has temporal field amplitude proportional to exp(-t/29.9) for t >= 0, where 29.9 is in ns, multiplying an optical carrier at 554.53 THz.\nQuestion: What is its frequency detuning from the carrier, in MHz?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in MHz.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(square(?[Real]))\nYour choices so far: exp, square.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "541ae5f893c84553cd854f128519520d0a367e85d98a5f1fefe28acb0cd903e4"
+    },
+    {
+      "id": "B1_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An atom has 6 nondegenerate internal levels with energies E_j = j*7.2332 meV, j = 0 through 5. It is at temperature 158.71 K.\nQuestion: Which level j will a measurement of one randomly selected atom find?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "c7de6e7f6e6485f0dabd2af642101941da0edae9de40dcd340591b2bc5a4f09c"
+    },
+    {
+      "id": "B1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An atom has 6 nondegenerate internal levels with energies E_j = j*7.2332 meV, j = 0 through 5. It is at temperature 158.71 K.\nQuestion: Which level j will a measurement of one randomly selected atom find?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "cd7cc3bf1e8383ffba1bebddc931263e5b52cf170eed0a1c95083a55eac27dd6"
+    },
+    {
+      "id": "B2_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A molecule has nondegenerate internal energies [0.0, 54.97, 397.87] meV and is at temperature 576.09 K.\nQuestion: Which of these energy levels does a randomly selected molecule occupy?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "9557fb4b39fc5bbc9d0e35f7d989ecfadb06df8a1e6a4f1c9c94adc7d0142d6c"
+    },
+    {
+      "id": "B2_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A molecule has nondegenerate internal energies [0.0, 54.97, 397.87] meV and is at temperature 576.09 K.\nQuestion: Which of these energy levels does a randomly selected molecule occupy?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "b01cf118694dd2306bebc5a4f3edc739d0ca2d9b59f1bd25d541c6b894765e5c"
+    },
+    {
+      "id": "B3_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "g",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A system at temperature 448.55 K has internal energies [0.0, 2.4098, 9.0318, 16.079, 19.353] meV. The respective numbers of distinct states at these energies are [3, 1, 2, 2, 4].\nQuestion: Which energy level will a measurement find, without distinguishing states within a level?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level. g: the number of distinct states at that level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp((?[Real]*?[Real]))\nYour choices so far: exp, multiply.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "g: The number of distinct states g at the level x.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "57a800a4430f3d85bcc37c2d0192ef8a1e7e47c5ccfd01cd2d854b2afd15832f"
+    },
+    {
+      "id": "B3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "g",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A system at temperature 448.55 K has internal energies [0.0, 2.4098, 9.0318, 16.079, 19.353] meV. The respective numbers of distinct states at these energies are [3, 1, 2, 2, 4].\nQuestion: Which energy level will a measurement find, without distinguishing states within a level?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level. g: the number of distinct states at that level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "g: The number of distinct states g at the level x.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "6d08650dfef9059840e179090425adcca7c53af3d489349373172834f1407c4a"
+    },
+    {
+      "id": "B4_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An impurity has exactly three nondegenerate internal configurations A, B, C with energies 0, 304.16, and 608.32 meV. It is equilibrated at 854.21 K.\nQuestion: Which configuration is found in a randomly timed measurement?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "4bac3da54daa545206a0e18228a77596ae43547ad369479399a2c5809aeb10f1"
+    },
+    {
+      "id": "B4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An impurity has exactly three nondegenerate internal configurations A, B, C with energies 0, 304.16, and 608.32 meV. It is equilibrated at 854.21 K.\nQuestion: Which configuration is found in a randomly timed measurement?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "eb5c2b833678c212534ef12f6aee72bd80fdfd88323b3fa12b4acb400604c965"
+    },
+    {
+      "id": "B5_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A molecule at temperature 136.73 K has nondegenerate internal levels with energies [-6.1415, -2.8765, -2.3304, -0.51877, 1.8509, 5.4135, 10.301, 11.903] meV relative to the stated reference.\nQuestion: Which level does it occupy in an equilibrium measurement?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the energy, in meV, of one listed level.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "e605a0adfde3a29a61becc83761a471f0838cc41e4cbe9d6b2a913cc364e0bb9"
+    },
+    {
+      "id": "M1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A gas at 416.36 K contains particles of mass 40 atomic mass units and has no bulk flow.\nQuestion: What is the speed, in m/s, of a randomly selected particle?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "d7cf374770cf5b1319db63a8efda79a04f218e166c708e6901493690836cbc53"
+    },
+    {
+      "id": "M2_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "I am an atom of mass 20 atomic mass units bouncing around a container at 398.21 degrees Celsius. There is no overall gas flow.\nQuestion: At a random instant, how fast am I moving, in m/s, counting motion in all three directions?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "6ce6bf99e46e0eb243d90853d4f3f3c79e2686b14d9b0998417472ec2b74053f"
+    },
+    {
+      "id": "M3_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A randomly chosen atom has velocity components vx, vy, vz in a stationary gas at 444.47 K. Its mass is 84 atomic mass units.\nQuestion: What value of sqrt(vx^2 + vy^2 + vz^2), in m/s, will an instantaneous observation find?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "8e35dc5f4e50bb82c883f6a36f5d25e0d1e97fb5902400cbbc18386dd9d3d1f0"
+    },
+    {
+      "id": "M3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A randomly chosen atom has velocity components vx, vy, vz in a stationary gas at 444.47 K. Its mass is 84 atomic mass units.\nQuestion: What value of sqrt(vx^2 + vy^2 + vz^2), in m/s, will an instantaneous observation find?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "4af0aaccae3b48ac92e5d5cfc9ec7b92ea3cf03835a119106f2202e1586da875"
+    },
+    {
+      "id": "M4_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A gas flows at -127.63 m/s along x, with local temperature 492.89 K and particle mass 4 atomic mass units. An observer moving with the mean gas flow measures the magnitude of one randomly selected particle's velocity.\nQuestion: What speed do they observe, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(square(?[Real]))\nYour choices so far: exp, square.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "ddb68c7d8bfff5de1d5985d6f06244b8a7b6d7105f232bb242cf18fa6db6f939"
+    },
+    {
+      "id": "M4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A gas flows at -127.63 m/s along x, with local temperature 492.89 K and particle mass 4 atomic mass units. An observer moving with the mean gas flow measures the magnitude of one randomly selected particle's velocity.\nQuestion: What speed do they observe, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "cdcdcfe8841a52acc47f086675c4a4d2ddbe25a9022231a95d23c8c778b0c186"
+    },
+    {
+      "id": "M5_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A stationary gas mixture is equilibrated at 555.05 K. A dilute trace species has mass 20 atomic mass units. Select an atom uniformly from that species in the volume.\nQuestion: What is its instantaneous speed, in m/s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in m/s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "d93c0bde58501b84b186a7ef2f7c9503ae0906769e3bae64d34f2d1a73ee1649"
+    },
+    {
+      "id": "E1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "I am a particle in a three-dimensional dilute ideal gas in a container at 79.88 degrees Celsius.\nQuestion: At a random instant, what is my translational kinetic energy, in meV?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in meV.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "394079198314015d209abc297d1c959f521dae3b79e440f6638afa3e4c90473d"
+    },
+    {
+      "id": "E4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Select two independent particles from a three-dimensional dilute ideal gas at 584.23 K.\nQuestion: What is the sum of their instantaneous translational kinetic energies, in meV?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in meV.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "1f059ca7fd4a4a9d24417161a0f5ec1ea65ad39b924c7d69e8fc7f177e7f641a"
+    },
+    {
+      "id": "X1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An unstable nucleus has a constant decay rate and half-life 12.21 s. Start with one undecayed nucleus.\nQuestion: How long until it decays, in seconds?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "3bf8142ebc8f78711e7be1021d30da44cbbf43c1d84d48c524ec911c44c3ca92"
+    },
+    {
+      "id": "X2_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A nucleus with constant decay rate and half-life 18.558 s has already survived 2.0437 s.\nQuestion: Conditional on this survival, how much additional time, in seconds, remains until it decays?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "8d5c02cce0ea7572578c497539c3e107ec8fd4b194006a26575be6e57bbc9305"
+    },
+    {
+      "id": "X3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Ideal independent detector events occur at a constant rate 0.072901 per second, without dead time or bunching.\nQuestion: From an arbitrary starting instant, how long until the next event, in seconds?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp((?[Real]*?[Real]))\nYour choices so far: exp, multiply.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "14ba72a0bd013b7f3800121d54aebfae64d9a7ef3586c3c125f0801b998487d7"
+    },
+    {
+      "id": "X4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "There are 5 independent undecayed nuclei, each with a constant decay rate and half-life 56.199 s.\nQuestion: How long until the first nucleus in the group decays, in seconds?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "01a089f05b80df8667a599bad2ee0c544091a509e0002253546f9858d82e0ece"
+    },
+    {
+      "id": "X5_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An excited system can decay through either of two independent channels with constant hazard rates 0.029327 and 0.047403 per second.\nQuestion: How long until it first decays through either channel, in seconds?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "81ecb686e180080befda4d3d8f82d8209c651bbae7be22cbb108f222d8002fee"
+    },
+    {
+      "id": "X5_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "An excited system can decay through either of two independent channels with constant hazard rates 0.029327 and 0.047403 per second.\nQuestion: How long until it first decays through either channel, in seconds?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in s.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "a3ee681f0b419019404ff65af5efe66662393b7e9ef260a8481da1e0da147c01"
+    },
+    {
+      "id": "P1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A detector registers events at mean rate 2.0324 per second.\nQuestion: How many events are registered during an interval of 11.035 s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the count asked for in the question.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "bd6eb2bf2a1f452308e913f8bb78debe6e8f5ac82f224ce3e21932768e79b833"
+    },
+    {
+      "id": "P2_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Photons arrive at mean rate 6.101 per second. Each is independently detected with probability 0.7307.\nQuestion: How many detections occur in an interval of 5.3571 s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the count asked for in the question.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "f49be728f3c790e907b50a62417e92870b8d958a4a971463dedde63d9d2cfc90"
+    },
+    {
+      "id": "P2_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Photons arrive at mean rate 6.101 per second. Each is independently detected with probability 0.7307.\nQuestion: How many detections occur in an interval of 5.3571 s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the count asked for in the question.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "e734c2df19055909ac55f5094b9eac33346daef41403ddc0be6f4a73fe5ceed7"
+    },
+    {
+      "id": "P3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Independent signal and background sources produce detector events at rates 2.8824 and 1.0853 per second.\nQuestion: How many total events are recorded in 4.1144 s?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the count asked for in the question.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "91f2153be9a6f30780d83d8b23ae910d88055d09925f032f5e5896ba77d6e3df"
+    },
+    {
+      "id": "P4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Independent, noninteracting particles are distributed homogeneously in a very large reservoir at mean density 0.87812 particles per cubic micrometer. The total particle count in a small observation region is unconstrained.\nQuestion: How many particles are inside a region of volume 16.589 cubic micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the count asked for in the question.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "c898b0f76d0c4841626bc9af3a7ef7041f83f57788ff8e13f53d717911973c56"
+    },
+    {
+      "id": "P5_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Independent photons arrive at a beamsplitter at mean rate 7.8792 per second. Each reaches the monitored output port with probability 0.8275. An ideal detector counts that port for 2.2339 s.\nQuestion: How many photons does it record?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the count asked for in the question.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "f9e73ca924944c694bd8e3bb941791230d9f1cd18a75fa2bea3b44a58779d40e"
+    },
+    {
+      "id": "I3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Prepare 49 independent spin-1/2 particles identically. A measurement along the chosen axis gives spin up with probability 0.89992 for each particle.\nQuestion: How many spin-up outcomes occur when every particle is measured once?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the count asked for in the question.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(square(?[Real]))\nYour choices so far: exp, square.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "8223e41986ba93726ec63e9e74288934c2211f44b016bd28c57e48b904e11afc"
+    },
+    {
+      "id": "R1_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A tracer starts at the origin and diffuses with coefficient 0.83886 square micrometers/s.\nQuestion: After 1.7327 s, what is its straight-line distance from its starting point, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "79c7c2b64f6fcd429d6ff0506a71c5cb6e78183a526350b4cb740664ef68f61d"
+    },
+    {
+      "id": "R2_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A fluorescent tracer diffuses freely across an effectively infinite flat membrane with coefficient 0.90037 square micrometers/s. Two images are taken 1.0485 s apart.\nQuestion: What is the distance between its positions in those images, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "658a2897fc84ee0f9116e3d0817112b60be850a63778a27b6e32e61e9743a38f"
+    },
+    {
+      "id": "R2_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A fluorescent tracer diffuses freely across an effectively infinite flat membrane with coefficient 0.90037 square micrometers/s. Two images are taken 1.0485 s apart.\nQuestion: What is the distance between its positions in those images, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "e78bb55af1582c1bc9722ec14821a2db7e2d6dc87b8ec0a0a35b8df425d33e46"
+    },
+    {
+      "id": "R3_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A particle starts at coordinates (-7.445, 6.2479) micrometers and diffuses with coefficient 0.81618 square micrometers/s.\nQuestion: After 1.0954 s, what is its distance from that starting point, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "8429236d04557a315b3cd8919f7c14216a566f1d1bb2e4338475b23b385dceb0"
+    },
+    {
+      "id": "R3_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "A particle starts at coordinates (-7.445, 6.2479) micrometers and diffuses with coefficient 0.81618 square micrometers/s.\nQuestion: After 1.0954 s, what is its distance from that starting point, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "167f156ce6e86d23e38a1a8b1b6f38a9becab5189dfa5b4a2b312811d6f9f268"
+    },
+    {
+      "id": "R4_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Two noninteracting tracers start at the same point and diffuse independently with coefficients 0.39816 and 0.33318 square micrometers/s.\nQuestion: After 1.4942 s, what is the distance between them, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "72e9ab70fc56e035b7141dd04ea90379d1fe46353402150e9e1257f6a8846776"
+    },
+    {
+      "id": "R4_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "Two noninteracting tracers start at the same point and diffuse independently with coefficients 0.39816 and 0.33318 square micrometers/s.\nQuestion: After 1.4942 s, what is the distance between them, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "a05d8b227fd0c33ced57d33534a68f119835da68edca855f48605e2a5f5db61d"
+    },
+    {
+      "id": "R5_d00_forward",
+      "actions": [
+        "x",
+        "zero",
+        "one",
+        "two",
+        "new_positive_parameter",
+        "new_real_parameter",
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "exp",
+        "log",
+        "negate",
+        "square",
+        "sqrt",
+        "factorial",
+        "log_factorial"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "I am a tiny tracer wandering on a flat, unbounded surface. My diffusion coefficient is 0.85373 square micrometers/s. You mark where I am now and look again 1.2218 s later.\nQuestion: How far am I from that mark in a straight line, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "x: The variable x.": "",
+              "zero: Constant 0.": "",
+              "one: Constant 1.": "",
+              "two: Constant 2.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "add: Add two real expressions: a+b.": "",
+              "subtract: Subtract: a-b.": "",
+              "multiply: Multiply: a*b.": "",
+              "divide: Divide: a/b.": "",
+              "power: Power: a^b.": "",
+              "exp: Exponential: exp(a).": "",
+              "log: Natural logarithm: log(a).": "",
+              "negate: Negation: -a.": "",
+              "square: Square: a^2.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "13b3df2d17a6d9d4b8c5291dd35af4049d72505a6947183b43ce10ed425249ed"
+    },
+    {
+      "id": "R5_d00_reverse",
+      "actions": [
+        "log_factorial",
+        "factorial",
+        "sqrt",
+        "square",
+        "negate",
+        "log",
+        "exp",
+        "power",
+        "divide",
+        "multiply",
+        "subtract",
+        "add",
+        "new_real_parameter",
+        "new_positive_parameter",
+        "two",
+        "one",
+        "zero",
+        "x"
+      ],
+      "payload": {
+        "model": "jev-1.13.0",
+        "state": "I am a tiny tracer wandering on a flat, unbounded surface. My diffusion coefficient is 0.85373 square micrometers/s. You mark where I am now and look again 1.2218 s later.\nQuestion: How far am I from that mark in a straight line, in micrometers?\n\nTask: Write a program w(x) whose value is proportional to how likely each possible answer x to the question is. Code evaluates w on the possible answers and normalizes. The program is built one constructor at a time; parameters p0, p1, p2 that you introduce receive numerical values in later questions.\nx: the numeric answer to the question, in micrometers.\n\nWorked example (a different problem; not information about this scenario):\nScenario: A signed sensor readout x in mm follows a Laplace distribution with unknown mean mu and known scale b = 1 mm. Calibration readings are [-1, 0, 1, 2, 3] mm.\nQuestion: What readout x, in mm, will the next measurement show?\nx: the numeric answer, in mm.\nConstruction steps: 1 exp -> lambda x: exp(?[Real]); 2 negate -> lambda x: exp(negate(?[Real])); 3 sqrt -> lambda x: exp(negate(sqrt(?[Real]))); 4 square -> lambda x: exp(negate(sqrt(square(?[Real])))); 5 subtract -> lambda x: exp(negate(sqrt(square((?[Real]-?[Real]))))); 6 x -> lambda x: exp(negate(sqrt(square((x-?[Real]))))); 7 new_real_parameter -> lambda x: exp(negate(sqrt(square((x-p0))))).\nCompleted program: lambda x: exp(negate(sqrt(square((x-p0))))) (abs(a) is written sqrt(square(a)) with the available constructors.)\nParameter question: What is the value of p0 in the program? Answer: 1, the average of the calibration readings.\nResult: w(x) = exp(-|x - 1|); code normalizes it to 0.5 exp(-|x - 1|).\n\nProgram so far: lambda x: exp(negate(?[Real]))\nYour choices so far: exp, negate.",
+        "questions": {
+          "action": {
+            "type": "choice",
+            "instructions": "Choose the constructor that fills the first remaining hole ?[Real] in the program so far.",
+            "criteria": {
+              "log_factorial: Natural logarithm of factorial: log(a!), for a nonnegative integer.": "",
+              "factorial: Factorial of a nonnegative integer expression: a!.": "",
+              "sqrt: Square root: sqrt(a).": "",
+              "square: Square: a^2.": "",
+              "negate: Negation: -a.": "",
+              "log: Natural logarithm: log(a).": "",
+              "exp: Exponential: exp(a).": "",
+              "power: Power: a^b.": "",
+              "divide: Divide: a/b.": "",
+              "multiply: Multiply: a*b.": "",
+              "subtract: Subtract: a-b.": "",
+              "add: Add two real expressions: a+b.": "",
+              "new_real_parameter: Introduce a new signed real parameter.": "",
+              "new_positive_parameter: Introduce a new positive real parameter.": "",
+              "two: Constant 2.": "",
+              "one: Constant 1.": "",
+              "zero: Constant 0.": "",
+              "x: The variable x.": ""
+            }
+          }
+        }
+      },
+      "request_sha256": "d8c0518d117e6eeaa062f333c75d5a83c9f6dce67c730247a01bc0c900125ab5"
+    }
+  ]
+}

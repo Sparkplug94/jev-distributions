@@ -1,0 +1,77 @@
+{
+  "case_id": "G5_d18",
+  "request_sha256": "7930162bd7b1461aaf40203f88f275000ec4a6dc499d7f0b2ed7c26ffab1882b",
+  "timestamp": "2026-09-30T11:55:48.236581+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from -80 to 0 m/s",
+        "confidence": 0.24,
+        "probabilities": {
+          "from 1760 to 1840 m/s": 0.0,
+          "from -1280 to -1200 m/s": 0.01,
+          "from 80 to 160 m/s": 0.02,
+          "from -560 to -480 m/s": 0.02,
+          "from 400 to 480 m/s": 0.02,
+          "from 1680 to 1760 m/s": 0.0,
+          "from 1120 to 1200 m/s": 0.01,
+          "from -1760 to -1680 m/s": 0.01,
+          "from -1840 to -1760 m/s": 0.0,
+          "from -240 to -160 m/s": 0.03,
+          "from 160 to 240 m/s": 0.02,
+          "from -400 to -320 m/s": 0.04,
+          "from 640 to 720 m/s": 0.01,
+          "from -1360 to -1280 m/s": 0.01,
+          "from 1600 to 1680 m/s": 0.0,
+          "from 1280 to 1360 m/s": 0.01,
+          "from 880 to 960 m/s": 0.01,
+          "from 1520 to 1600 m/s": 0.01,
+          "from -1680 to -1600 m/s": 0.01,
+          "from -1200 to -1120 m/s": 0.01,
+          "from -1440 to -1360 m/s": 0.01,
+          "from -720 to -640 m/s": 0.01,
+          "from 1440 to 1520 m/s": 0.01,
+          "from -1520 to -1440 m/s": 0.01,
+          "from -1120 to -1040 m/s": 0.01,
+          "from 320 to 400 m/s": 0.01,
+          "from -480 to -400 m/s": 0.02,
+          "from -1040 to -960 m/s": 0.01,
+          "from 720 to 800 m/s": 0.01,
+          "from 240 to 320 m/s": 0.01,
+          "from -160 to -80 m/s": 0.05,
+          "from -80 to 0 m/s": 0.25,
+          "from -1600 to -1520 m/s": 0.01,
+          "from 0 to 80 m/s": 0.14,
+          "from -1920 to -1840 m/s": 0.01,
+          "from 1200 to 1280 m/s": 0.01,
+          "1920 m/s or more": 0.0,
+          "from -880 to -800 m/s": 0.02,
+          "from 800 to 880 m/s": 0.0,
+          "from -960 to -880 m/s": 0.01,
+          "from 1360 to 1440 m/s": 0.01,
+          "from 1040 to 1120 m/s": 0.01,
+          "from -640 to -560 m/s": 0.02,
+          "from -800 to -720 m/s": 0.02,
+          "below -1920 m/s": 0.0,
+          "from 960 to 1040 m/s": 0.01,
+          "from -320 to -240 m/s": 0.03,
+          "from 560 to 640 m/s": 0.02,
+          "from 480 to 560 m/s": 0.01,
+          "from 1840 to 1920 m/s": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1218,
+      "output_tokens": 955
+    }
+  },
+  "latency_seconds": 0.15441554097924381,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

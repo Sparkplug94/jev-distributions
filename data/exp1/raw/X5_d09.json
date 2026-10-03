@@ -1,0 +1,77 @@
+{
+  "case_id": "X5_d09",
+  "request_sha256": "979dd07f474f0c226a5616f252aa6bd6b2f965bfdcd5bfa02e3fdf65f919d501",
+  "timestamp": "2026-09-30T11:56:02.230781+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 10 to 12 s",
+        "confidence": 0.26,
+        "probabilities": {
+          "from 16 to 18 s": 0.01,
+          "from 0 to 2 s": 0.02,
+          "from 70 to 72 s": 0.01,
+          "from 84 to 86 s": 0.01,
+          "from 36 to 38 s": 0.01,
+          "from 12 to 14 s": 0.09,
+          "from 14 to 16 s": 0.08,
+          "from 8 to 10 s": 0.05,
+          "from 88 to 90 s": 0.0,
+          "from 46 to 48 s": 0.01,
+          "from 18 to 20 s": 0.02,
+          "from 28 to 30 s": 0.04,
+          "from 22 to 24 s": 0.02,
+          "from 50 to 52 s": 0.01,
+          "from 6 to 8 s": 0.03,
+          "from 58 to 60 s": 0.0,
+          "from 2 to 4 s": 0.04,
+          "from 32 to 34 s": 0.01,
+          "98 s or more": 0.0,
+          "from 52 to 54 s": 0.01,
+          "from 80 to 82 s": 0.01,
+          "from 30 to 32 s": 0.01,
+          "from 94 to 96 s": 0.0,
+          "from 62 to 64 s": 0.0,
+          "from 54 to 56 s": 0.01,
+          "from 4 to 6 s": 0.02,
+          "from 96 to 98 s": 0.0,
+          "from 48 to 50 s": 0.02,
+          "from 72 to 74 s": 0.01,
+          "from 24 to 26 s": 0.02,
+          "from 42 to 44 s": 0.01,
+          "from 64 to 66 s": 0.0,
+          "from 60 to 62 s": 0.01,
+          "from 68 to 70 s": 0.01,
+          "from 38 to 40 s": 0.02,
+          "from 44 to 46 s": 0.01,
+          "from 66 to 68 s": 0.0,
+          "from 82 to 84 s": 0.0,
+          "from 78 to 80 s": 0.01,
+          "from 92 to 94 s": 0.01,
+          "from 90 to 92 s": 0.0,
+          "from 20 to 22 s": 0.03,
+          "from 56 to 58 s": 0.0,
+          "from 76 to 78 s": 0.01,
+          "from 10 to 12 s": 0.28,
+          "from 86 to 88 s": 0.0,
+          "from 34 to 36 s": 0.01,
+          "from 74 to 76 s": 0.0,
+          "from 40 to 42 s": 0.0,
+          "from 26 to 28 s": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1008,
+      "output_tokens": 762
+    }
+  },
+  "latency_seconds": 0.16219375003129244,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "U4_d03",
+  "request_sha256": "a950c5d8745c523e4fdb2b0bcbd89ed3850c025fadce65573d9662785002f789",
+  "timestamp": "2026-09-30T11:56:12.712005+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 3 to 3.2 micrometers",
+        "confidence": 0.81,
+        "probabilities": {
+          "from 4.6 to 4.8 micrometers": 0.0,
+          "from 7.4 to 7.6 micrometers": 0.0,
+          "from 7 to 7.2 micrometers": 0.0,
+          "from 6 to 6.2 micrometers": 0.0,
+          "from 0.8 to 1 micrometers": 0.0,
+          "from 9.6 to 9.8 micrometers": 0.0,
+          "from 8 to 8.2 micrometers": 0.0,
+          "from 7.8 to 8 micrometers": 0.0,
+          "from 2.4 to 2.6 micrometers": 0.0,
+          "from 1.2 to 1.4 micrometers": 0.0,
+          "from 9.2 to 9.4 micrometers": 0.0,
+          "from 5.2 to 5.4 micrometers": 0.01,
+          "from 9 to 9.2 micrometers": 0.0,
+          "from 2.6 to 2.8 micrometers": 0.0,
+          "from 3.6 to 3.8 micrometers": 0.0,
+          "from 8.6 to 8.8 micrometers": 0.0,
+          "from 1.6 to 1.8 micrometers": 0.0,
+          "from 5.6 to 5.8 micrometers": 0.0,
+          "from 3 to 3.2 micrometers": 0.8200000000000001,
+          "from 9.4 to 9.6 micrometers": 0.0,
+          "from 5.4 to 5.6 micrometers": 0.0,
+          "from 4.4 to 4.6 micrometers": 0.0,
+          "from 3.2 to 3.4 micrometers": 0.060000000000000005,
+          "from 2.8 to 3 micrometers": 0.02,
+          "from 8.4 to 8.6 micrometers": 0.0,
+          "from 8.2 to 8.4 micrometers": 0.0,
+          "from 8.8 to 9 micrometers": 0.0,
+          "from 5.8 to 6 micrometers": 0.0,
+          "from 2 to 2.2 micrometers": 0.01,
+          "from 0 to 0.2 micrometers": 0.01,
+          "from 6.8 to 7 micrometers": 0.0,
+          "from 6.4 to 6.6 micrometers": 0.0,
+          "from 0.4 to 0.6 micrometers": 0.0,
+          "from 1.4 to 1.6 micrometers": 0.0,
+          "from 1 to 1.2 micrometers": 0.0,
+          "from 5 to 5.2 micrometers": 0.0,
+          "from 6.6 to 6.8 micrometers": 0.0,
+          "from 4 to 4.2 micrometers": 0.0,
+          "from 0.2 to 0.4 micrometers": 0.0,
+          "from 7.6 to 7.8 micrometers": 0.0,
+          "from 3.8 to 4 micrometers": 0.0,
+          "from 1.8 to 2 micrometers": 0.0,
+          "from 4.2 to 4.4 micrometers": 0.0,
+          "from 7.2 to 7.4 micrometers": 0.0,
+          "from 2.2 to 2.4 micrometers": 0.0,
+          "from 6.2 to 6.4 micrometers": 0.04,
+          "from 0.6 to 0.8 micrometers": 0.0,
+          "from 9.8 to 10 micrometers": 0.0,
+          "from 4.8 to 5 micrometers": 0.0,
+          "from 3.4 to 3.6 micrometers": 0.02
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1171,
+      "output_tokens": 938
+    }
+  },
+  "latency_seconds": 0.23962562496308237,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

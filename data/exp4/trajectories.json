@@ -1,0 +1,6437 @@
+[
+  {
+    "id": "G1_d00_forward",
+    "setting": "G1_d00",
+    "template": "G1",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "G1_d00_reverse",
+    "setting": "G1_d00",
+    "template": "G1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "square",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "square",
+        "partial_program": "lambda x: exp(square(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(square(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(square(p0))",
+    "tv": 1.0
+  },
+  {
+    "id": "G2_d00_forward",
+    "setting": "G2_d00",
+    "template": "G2",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "square",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "square",
+        "partial_program": "lambda x: exp(square(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(square(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": -73.56422544596421
+      }
+    ],
+    "failure": "FloatingPointError: overflow encountered in exp",
+    "program": "lambda x: exp(square(p0))",
+    "tv": 1.0
+  },
+  {
+    "id": "G2_d00_reverse",
+    "setting": "G2_d00",
+    "template": "G2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": -73.56422544596421
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "G3_d00_forward",
+    "setting": "G3_d00",
+    "template": "G3",
+    "order": "forward",
+    "ast": {
+      "op": "square",
+      "args": [
+        {
+          "op": "x"
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "square",
+        "partial_program": "lambda x: square(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "x",
+        "partial_program": "lambda x: square(x)"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: square(x)",
+    "tv": 1.0
+  },
+  {
+    "id": "G3_d00_reverse",
+    "setting": "G3_d00",
+    "template": "G3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "square",
+          "args": [
+            {
+              "op": "negate",
+              "args": [
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "square",
+        "partial_program": "lambda x: exp(square(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "negate",
+        "partial_program": "lambda x: exp(square(negate(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(square(negate(x)))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": "FloatingPointError: overflow encountered in exp",
+    "program": "lambda x: exp(square(negate(x)))",
+    "tv": 1.0
+  },
+  {
+    "id": "G4_d00_forward",
+    "setting": "G4_d00",
+    "template": "G4",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "G4_d00_reverse",
+    "setting": "G4_d00",
+    "template": "G4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(square(x)))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(square(x)))",
+    "probabilities": [
+      1.0759868355020169e-17,
+      2.0084696251503742e-16,
+      3.467317128115911e-15,
+      5.287264237544856e-14,
+      7.121783308795815e-13,
+      8.473793963528636e-12,
+      8.906549821640167e-11,
+      8.269790466162266e-10,
+      6.783341881446639e-09,
+      4.9154999334758315e-08,
+      3.146855578858081e-07,
+      1.779840545666855e-06,
+      8.89385876745516e-06,
+      3.92657125605257e-05,
+      0.00015316504766266104,
+      0.0005278822846180964,
+      0.0016075091971830572,
+      0.004325296899885146,
+      0.010283262371935855,
+      0.021602509109426248,
+      0.040099667653371675,
+      0.06577257964809986,
+      0.09532787792023431,
+      0.12208674382240481,
+      0.13816319508411845,
+      0.13816319508411845,
+      0.12208674382240481,
+      0.09532787792023431,
+      0.06577257964809986,
+      0.040099667653371675,
+      0.021602509109426248,
+      0.010283262371935855,
+      0.004325296899885146,
+      0.0016075091971830572,
+      0.0005278822846180964,
+      0.00015316504766266104,
+      3.92657125605257e-05,
+      8.89385876745516e-06,
+      1.779840545666855e-06,
+      3.146855578858081e-07,
+      4.9154999334758315e-08,
+      6.783341881446639e-09,
+      8.269790466162266e-10,
+      8.906549821640167e-11,
+      8.473793963528636e-12,
+      7.121783308795815e-13,
+      5.287264237544856e-14,
+      3.467317128115911e-15,
+      2.0084696251503742e-16,
+      1.0759868355020169e-17
+    ],
+    "tv": 0.41604439445312696
+  },
+  {
+    "id": "G5_d00_forward",
+    "setting": "G5_d00",
+    "template": "G5",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "square",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "square",
+        "partial_program": "lambda x: exp(square(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(square(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(square(p0))",
+    "tv": 1.0
+  },
+  {
+    "id": "G5_d00_reverse",
+    "setting": "G5_d00",
+    "template": "G5",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "L1_d00_forward",
+    "setting": "L1_d00",
+    "template": "L1",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "x"
+                },
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "subtract",
+        "partial_program": "lambda x: exp(negate((?[Real]-?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((x-?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((x-p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "FloatingPointError: overflow encountered in exp",
+    "program": "lambda x: exp(negate((x-p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "L1_d00_reverse",
+    "setting": "L1_d00",
+    "template": "L1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "L2_d00_forward",
+    "setting": "L2_d00",
+    "template": "L2",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "L2_d00_reverse",
+    "setting": "L2_d00",
+    "template": "L2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "L3_d00_forward",
+    "setting": "L3_d00",
+    "template": "L3",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": -10000.0
+      }
+    ],
+    "failure": "ValueError: negative_weight",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "L3_d00_reverse",
+    "setting": "L3_d00",
+    "template": "L3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "L4_d00_forward",
+    "setting": "L4_d00",
+    "template": "L4",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "L4_d00_reverse",
+    "setting": "L4_d00",
+    "template": "L4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "L5_d00_forward",
+    "setting": "L5_d00",
+    "template": "L5",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "L5_d00_reverse",
+    "setting": "L5_d00",
+    "template": "L5",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "square",
+          "args": [
+            {
+              "op": "negate",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "square",
+        "partial_program": "lambda x: exp(square(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "negate",
+        "partial_program": "lambda x: exp(square(negate(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(square(negate(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(square(negate(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "B1_d00_forward",
+    "setting": "B1_d00",
+    "template": "B1",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate(p0))",
+    "probabilities": [
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "tv": 0.34795429426555236
+  },
+  {
+    "id": "B1_d00_reverse",
+    "setting": "B1_d00",
+    "template": "B1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.013593563908785241
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate((p0*x)))",
+    "probabilities": [
+      0.21013520331957264,
+      0.1904569495506414,
+      0.17262147921483897,
+      0.15645622360656322,
+      0.14180477433379954,
+      0.12852536997458422
+    ],
+    "tv": 0.2806954747286717
+  },
+  {
+    "id": "B2_d00_forward",
+    "setting": "B2_d00",
+    "template": "B2",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(x))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(x))",
+    "probabilities": [
+      1.0,
+      1.3391595716407554e-24,
+      1.611589707766779e-173
+    ],
+    "tv": 0.24856265788643866
+  },
+  {
+    "id": "B2_d00_reverse",
+    "setting": "B2_d00",
+    "template": "B2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate(p0))",
+    "probabilities": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "tv": 0.418104008780228
+  },
+  {
+    "id": "B3_d00_forward",
+    "setting": "B3_d00",
+    "template": "B3",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            },
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "multiply",
+        "partial_program": "lambda x: exp((?[Real]*?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp((p0*?[Real]))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp((p0*x))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": -0.013593563908785241
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp((p0*x))",
+    "probabilities": [
+      0.22600984853460526,
+      0.2187262188724835,
+      0.19989739809691184,
+      0.18163654080638877,
+      0.17372999368961062
+    ],
+    "tv": 0.185634073984736
+  },
+  {
+    "id": "B3_d00_reverse",
+    "setting": "B3_d00",
+    "template": "B3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.025118864315095822
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate((p0*x)))",
+    "probabilities": [
+      0.2486934580485224,
+      0.23408624285061114,
+      0.19821503706425417,
+      0.16605761833761407,
+      0.15294764369899821
+    ],
+    "tv": 0.18373281446143125
+  },
+  {
+    "id": "B4_d00_forward",
+    "setting": "B4_d00",
+    "template": "B4",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "subtract",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "subtract",
+        "partial_program": "lambda x: exp(negate((?[Real]-?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0-?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0-x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: nonfinite_or_overflow",
+    "program": "lambda x: exp(negate((p0-x)))",
+    "tv": 1.0
+  },
+  {
+    "id": "B4_d00_reverse",
+    "setting": "B4_d00",
+    "template": "B4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate(p0))",
+    "probabilities": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "tv": 0.6506206381786603
+  },
+  {
+    "id": "B5_d00_forward",
+    "setting": "B5_d00",
+    "template": "B5",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": -1.0
+      }
+    ],
+    "failure": "ValueError: negative_weight",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "B5_d00_reverse",
+    "setting": "B5_d00",
+    "template": "B5",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.013593563908785241
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate((p0*x)))",
+    "probabilities": [
+      0.13954030085258243,
+      0.13348251138235478,
+      0.1324952801294278,
+      0.1292722331129297,
+      0.1251744362305067,
+      0.11925688018476664,
+      0.11159109802556795,
+      0.10918726008186395
+    ],
+    "tv": 0.16254146091137972
+  },
+  {
+    "id": "M1_d00_forward",
+    "setting": "M1_d00",
+    "template": "M1",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "M1_d00_reverse",
+    "setting": "M1_d00",
+    "template": "M1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "M2_d00_forward",
+    "setting": "M2_d00",
+    "template": "M2",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "M2_d00_reverse",
+    "setting": "M2_d00",
+    "template": "M2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "M3_d00_forward",
+    "setting": "M3_d00",
+    "template": "M3",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "M3_d00_reverse",
+    "setting": "M3_d00",
+    "template": "M3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(square(x)))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(square(x)))",
+    "probabilities": [
+      1.0,
+      7.831914900778287e-274,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tv": 0.9995515720918071
+  },
+  {
+    "id": "M4_d00_forward",
+    "setting": "M4_d00",
+    "template": "M4",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "square",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "square",
+        "partial_program": "lambda x: exp(square(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(square(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(square(p0))",
+    "tv": 1.0
+  },
+  {
+    "id": "M4_d00_reverse",
+    "setting": "M4_d00",
+    "template": "M4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "M5_d00_forward",
+    "setting": "M5_d00",
+    "template": "M5",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "M5_d00_reverse",
+    "setting": "M5_d00",
+    "template": "M5",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "E1_d00_forward",
+    "setting": "E1_d00",
+    "template": "E1",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.013593563908785241
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "E1_d00_reverse",
+    "setting": "E1_d00",
+    "template": "E1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(x))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(x))",
+    "probabilities": [
+      0.9996645373720975,
+      0.00033535009272779267,
+      1.1249742337381632e-07,
+      3.773868127724188e-11,
+      1.2659917194838886e-14,
+      4.246929091208849e-18,
+      1.4246859934525468e-21,
+      4.779289072994921e-25,
+      1.6032728719326371e-28,
+      5.378381308633298e-32,
+      1.8042459276558768e-35,
+      6.052570802738457e-39,
+      2.030411307052658e-42,
+      6.811271127868587e-46,
+      2.2849269119113013e-49,
+      7.665075864349364e-53,
+      2.571346492526751e-56,
+      8.625906516309304e-60,
+      2.8936692680025207e-63,
+      9.707178969248633e-67,
+      3.256395766544143e-70,
+      1.0923990813355125e-73,
+      3.664590665431008e-77,
+      1.2293332148125003e-80,
+      4.123953508088445e-84,
+      1.3834322811711324e-87,
+      4.6408982856683473e-91,
+      1.556847934738566e-94,
+      5.2226429943199753e-98,
+      1.7520015434712222e-101,
+      5.8773104186211305e-105,
+      1.971617998029456e-108,
+      6.614041548388561e-112,
+      2.218763758878825e-115,
+      7.443123212483457e-119,
+      2.4968896726618875e-122,
+      8.376131711737993e-126,
+      2.809879155677192e-129,
+      9.426094456519617e-133,
+      3.1621024172413703e-136,
+      1.060767186584675e-139,
+      3.5584774800444915e-143,
+      1.1937362067876333e-146,
+      4.0045388495135577e-150,
+      1.3433731259955196e-153,
+      4.5065147910006915e-157,
+      1.5117672944706308e-160,
+      5.071414293801883e-164,
+      1.7012699661811405e-167,
+      5.708975708947643e-171
+    ],
+    "tv": 0.9128213785050048
+  },
+  {
+    "id": "E2_d00_forward",
+    "setting": "E2_d00",
+    "template": "E2",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "E2_d00_reverse",
+    "setting": "E2_d00",
+    "template": "E2",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "E3_d00_forward",
+    "setting": "E3_d00",
+    "template": "E3",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "E3_d00_reverse",
+    "setting": "E3_d00",
+    "template": "E3",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "E4_d00_forward",
+    "setting": "E4_d00",
+    "template": "E4",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "E4_d00_reverse",
+    "setting": "E4_d00",
+    "template": "E4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "E5_d00_forward",
+    "setting": "E5_d00",
+    "template": "E5",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "E5_d00_reverse",
+    "setting": "E5_d00",
+    "template": "E5",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "X1_d00_forward",
+    "setting": "X1_d00",
+    "template": "X1",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 10.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "X1_d00_reverse",
+    "setting": "X1_d00",
+    "template": "X1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(x))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(x))",
+    "probabilities": [
+      0.950212931632136,
+      0.047308316191197575,
+      0.0023553423725796788,
+      0.00011726559173335133,
+      5.838310032826384e-06,
+      2.906723407571131e-07,
+      1.447172370192144e-08,
+      7.205046973483996e-10,
+      3.587181662625189e-11,
+      1.7859525868506814e-12,
+      8.891734354329833e-14,
+      4.426933862079044e-15,
+      2.2040405885134136e-16,
+      1.0973271946586442e-17,
+      5.463270406238625e-19,
+      2.7200021722753023e-20,
+      1.354209341118089e-21,
+      6.742211305064631e-23,
+      3.356749351958379e-24,
+      1.671227094797348e-25,
+      8.32054976269022e-27,
+      4.142557798932722e-28,
+      2.0624580835329108e-29,
+      1.026837416107067e-30,
+      5.112322463840329e-32,
+      2.5452754802578513e-33,
+      1.267218043506454e-34,
+      6.30910713690466e-36,
+      3.1411194836525065e-37,
+      1.5638713048423682e-38,
+      7.786056757272759e-40,
+      3.876449400904078e-41,
+      1.9299705134737657e-42,
+      9.608757390227986e-44,
+      4.7839186111749867e-45,
+      2.3817728296086576e-46,
+      1.1858148670444699e-47,
+      5.903824585717252e-49,
+      2.939341182809808e-50,
+      1.4634118042503e-51,
+      7.285898354854879e-53,
+      3.627435195144673e-54,
+      1.8059936406066374e-55,
+      8.991512885681017e-57,
+      4.476610667699305e-58,
+      2.228773213690543e-59,
+      1.1096408436647488e-60,
+      5.524576454731108e-62,
+      2.7505246565518917e-63,
+      1.441140294984745e-64
+    ],
+    "tv": 0.7936192614569477
+  },
+  {
+    "id": "X2_d00_forward",
+    "setting": "X2_d00",
+    "template": "X2",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 17.78279410038923
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "X2_d00_reverse",
+    "setting": "X2_d00",
+    "template": "X2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(x))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(x))",
+    "probabilities": [
+      0.950212931632136,
+      0.047308316191197575,
+      0.0023553423725796788,
+      0.00011726559173335133,
+      5.838310032826384e-06,
+      2.906723407571131e-07,
+      1.447172370192144e-08,
+      7.205046973483996e-10,
+      3.587181662625189e-11,
+      1.7859525868506814e-12,
+      8.891734354329833e-14,
+      4.426933862079044e-15,
+      2.2040405885134136e-16,
+      1.0973271946586442e-17,
+      5.463270406238625e-19,
+      2.7200021722753023e-20,
+      1.354209341118089e-21,
+      6.742211305064631e-23,
+      3.356749351958379e-24,
+      1.671227094797348e-25,
+      8.32054976269022e-27,
+      4.142557798932722e-28,
+      2.0624580835329108e-29,
+      1.026837416107067e-30,
+      5.112322463840329e-32,
+      2.5452754802578513e-33,
+      1.267218043506454e-34,
+      6.30910713690466e-36,
+      3.1411194836525065e-37,
+      1.5638713048423682e-38,
+      7.786056757272759e-40,
+      3.876449400904078e-41,
+      1.9299705134737657e-42,
+      9.608757390227986e-44,
+      4.7839186111749867e-45,
+      2.3817728296086576e-46,
+      1.1858148670444699e-47,
+      5.903824585717252e-49,
+      2.939341182809808e-50,
+      1.4634118042503e-51,
+      7.285898354854879e-53,
+      3.627435195144673e-54,
+      1.8059936406066374e-55,
+      8.991512885681017e-57,
+      4.476610667699305e-58,
+      2.228773213690543e-59,
+      1.1096408436647488e-60,
+      5.524576454731108e-62,
+      2.7505246565518917e-63,
+      1.441140294984745e-64
+    ],
+    "tv": 0.8442116381801418
+  },
+  {
+    "id": "X3_d00_forward",
+    "setting": "X3_d00",
+    "template": "X3",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 13.33521432163324
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "X3_d00_reverse",
+    "setting": "X3_d00",
+    "template": "X3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "multiply",
+          "args": [
+            {
+              "op": "negate",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            },
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "multiply",
+        "partial_program": "lambda x: exp((?[Real]*?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "negate",
+        "partial_program": "lambda x: exp((negate(?[Real])*?[Real]))"
+      },
+      {
+        "step": 4,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: exp((negate(p0)*?[Real]))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp((negate(p0)*x))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.07498942093324558
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp((negate(p0)*x))",
+    "probabilities": [
+      0.13927381240800837,
+      0.11987661758534728,
+      0.10318094403565906,
+      0.08881054059195549,
+      0.07644155802169765,
+      0.06579525080960784,
+      0.056631695391012656,
+      0.048744383270777285,
+      0.04195556717917898,
+      0.036112255386394426,
+      0.03108276390407963,
+      0.026753748874980426,
+      0.02302765227295544,
+      0.019820503350094998,
+      0.017060026284681565,
+      0.014684011384233128,
+      0.012638913137308387,
+      0.010878643519981787,
+      0.009363533363126245,
+      0.008059438374034073,
+      0.006936969665814948,
+      0.005970831453898192,
+      0.00513925099406814,
+      0.004423487915202623,
+      0.0038074118891116004,
+      0.0032771391199074504,
+      0.0028207194608865145,
+      0.002427867107835387,
+      0.0020897287997071476,
+      0.001798684302873122,
+      0.0015481746826935413,
+      0.001332554492361253,
+      0.0011469645479686831,
+      0.0009872224226762567,
+      0.0008497281921754639,
+      0.0007313833073406225,
+      0.0006295207657957157,
+      0.0005418450087533375,
+      0.00046638018865000953,
+      0.00040142564174515654,
+      0.0003455175622209772,
+      0.0002973960140765404,
+      0.0002559765374011549,
+      0.0002203257091502949,
+      0.00018964010766543533,
+      0.00016322820688540498,
+      0.00014049479221995152,
+      0.00012092754688400788,
+      0.00010408550640432389,
+      0.0006432589125119983
+    ],
+    "tv": 0.010384021680616107
+  },
+  {
+    "id": "X4_d00_forward",
+    "setting": "X4_d00",
+    "template": "X4",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 56.23413251903491
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "X4_d00_reverse",
+    "setting": "X4_d00",
+    "template": "X4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(x))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(x))",
+    "probabilities": [
+      0.950212931632136,
+      0.047308316191197575,
+      0.0023553423725796788,
+      0.00011726559173335133,
+      5.838310032826384e-06,
+      2.906723407571131e-07,
+      1.447172370192144e-08,
+      7.205046973483996e-10,
+      3.587181662625189e-11,
+      1.7859525868506814e-12,
+      8.891734354329833e-14,
+      4.426933862079044e-15,
+      2.2040405885134136e-16,
+      1.0973271946586442e-17,
+      5.463270406238625e-19,
+      2.7200021722753023e-20,
+      1.354209341118089e-21,
+      6.742211305064631e-23,
+      3.356749351958379e-24,
+      1.671227094797348e-25,
+      8.32054976269022e-27,
+      4.142557798932722e-28,
+      2.0624580835329108e-29,
+      1.026837416107067e-30,
+      5.112322463840329e-32,
+      2.5452754802578513e-33,
+      1.267218043506454e-34,
+      6.30910713690466e-36,
+      3.1411194836525065e-37,
+      1.5638713048423682e-38,
+      7.786056757272759e-40,
+      3.876449400904078e-41,
+      1.9299705134737657e-42,
+      9.608757390227986e-44,
+      4.7839186111749867e-45,
+      2.3817728296086576e-46,
+      1.1858148670444699e-47,
+      5.903824585717252e-49,
+      2.939341182809808e-50,
+      1.4634118042503e-51,
+      7.285898354854879e-53,
+      3.627435195144673e-54,
+      1.8059936406066374e-55,
+      8.991512885681017e-57,
+      4.476610667699305e-58,
+      2.228773213690543e-59,
+      1.1096408436647488e-60,
+      5.524576454731108e-62,
+      2.7505246565518917e-63,
+      1.441140294984745e-64
+    ],
+    "tv": 0.7813114078988507
+  },
+  {
+    "id": "X5_d00_forward",
+    "setting": "X5_d00",
+    "template": "X5",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.07498942093324558
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate((p0*x)))",
+    "probabilities": [
+      0.13927381240800837,
+      0.11987661758534728,
+      0.10318094403565906,
+      0.08881054059195549,
+      0.07644155802169765,
+      0.06579525080960784,
+      0.056631695391012656,
+      0.048744383270777285,
+      0.04195556717917898,
+      0.036112255386394426,
+      0.03108276390407963,
+      0.026753748874980426,
+      0.02302765227295544,
+      0.019820503350094998,
+      0.017060026284681565,
+      0.014684011384233128,
+      0.012638913137308387,
+      0.010878643519981787,
+      0.009363533363126245,
+      0.008059438374034073,
+      0.006936969665814948,
+      0.005970831453898192,
+      0.00513925099406814,
+      0.004423487915202623,
+      0.0038074118891116004,
+      0.0032771391199074504,
+      0.0028207194608865145,
+      0.002427867107835387,
+      0.0020897287997071476,
+      0.001798684302873122,
+      0.0015481746826935413,
+      0.001332554492361253,
+      0.0011469645479686831,
+      0.0009872224226762567,
+      0.0008497281921754639,
+      0.0007313833073406225,
+      0.0006295207657957157,
+      0.0005418450087533375,
+      0.00046638018865000953,
+      0.00040142564174515654,
+      0.0003455175622209772,
+      0.0002973960140765404,
+      0.0002559765374011549,
+      0.0002203257091502949,
+      0.00018964010766543533,
+      0.00016322820688540498,
+      0.00014049479221995152,
+      0.00012092754688400788,
+      0.00010408550640432389,
+      0.0006432589125119983
+    ],
+    "tv": 0.008425509756806704
+  },
+  {
+    "id": "X5_d00_reverse",
+    "setting": "X5_d00",
+    "template": "X5",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "param",
+                  "name": "p1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "positive"
+      },
+      {
+        "name": "p1",
+        "kind": "positive"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "add",
+        "partial_program": "lambda x: exp(negate((?[Real]+?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: exp(negate((p0+?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "new_positive_parameter",
+        "partial_program": "lambda x: exp(negate((p0+p1)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      },
+      {
+        "parameter": "p1",
+        "value": 13.33521432163324
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate((p0+p1)))",
+    "tv": 1.0
+  },
+  {
+    "id": "P1_d00_forward",
+    "setting": "P1_d00",
+    "template": "P1",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 21.544346900318867
+      }
+    ],
+    "failure": "ValueError: count_tail_not_converged",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "P1_d00_reverse",
+    "setting": "P1_d00",
+    "template": "P1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate((p0*x)))",
+    "probabilities": [
+      0.6321205588285577,
+      0.23254415793482963,
+      0.08554821486874875,
+      0.031471429479129766,
+      0.011577691889648712,
+      0.0042591948224191085,
+      0.0015668702111118421,
+      0.0005764193376520043,
+      0.0002120528238158323,
+      7.80098743241947e-05,
+      2.8698228972239195e-05,
+      1.0557488436917449e-05,
+      3.8838829463471556e-06,
+      1.4288006878774864e-06,
+      5.256263986017421e-07,
+      1.9336714578256666e-07,
+      7.113579753140744e-08,
+      2.616939744313904e-08,
+      9.627183307175361e-09,
+      3.54164281509871e-09,
+      1.3028975796473672e-09,
+      4.793092335042982e-10,
+      1.7632801296987357e-10,
+      6.486745087422792e-11,
+      2.3863401577826956e-11,
+      8.778854836900696e-12,
+      3.2295602115242415e-12,
+      1.188088805845063e-12,
+      4.3707344595632803e-13,
+      1.6079033504929054e-13,
+      5.915145860370198e-14,
+      2.176060553560559e-14,
+      8.005279403990778e-15,
+      2.9449777135613847e-15,
+      1.083396755527314e-15,
+      3.9855939299034196e-16,
+      1.466218067669163e-16,
+      5.393914833696036e-17,
+      1.984310374746451e-17,
+      7.299869917724197e-18,
+      2.6854720659566e-18,
+      9.879299629056328e-19,
+      3.6343912267024794e-19,
+      1.3370178134777008e-19,
+      4.918613660584403e-20,
+      1.8094568447940125e-20,
+      6.656619728866625e-21,
+      2.448833545946252e-21,
+      9.008755164045887e-22,
+      5.242885663363465e-22
+    ],
+    "tv": 0.9995184631585992
+  },
+  {
+    "id": "P2_d00_forward",
+    "setting": "P2_d00",
+    "template": "P2",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "param",
+              "name": "p0"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(p0))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 11.659144011798311
+      }
+    ],
+    "failure": "ValueError: count_tail_not_converged",
+    "program": "lambda x: exp(negate(p0))",
+    "tv": 1.0
+  },
+  {
+    "id": "P2_d00_reverse",
+    "setting": "P2_d00",
+    "template": "P2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": -6.30957344480193
+      }
+    ],
+    "failure": "ValueError: nonfinite_or_overflow",
+    "program": "lambda x: exp(negate((p0*x)))",
+    "tv": 1.0
+  },
+  {
+    "id": "P3_d00_forward",
+    "setting": "P3_d00",
+    "template": "P3",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 11.659144011798311
+      }
+    ],
+    "failure": "ValueError: count_tail_not_converged",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "P3_d00_reverse",
+    "setting": "P3_d00",
+    "template": "P3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": "ValueError: count_tail_not_converged",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "P4_d00_forward",
+    "setting": "P4_d00",
+    "template": "P4",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "P4_d00_reverse",
+    "setting": "P4_d00",
+    "template": "P4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate((p0*x)))",
+    "probabilities": [
+      0.6321205588285577,
+      0.23254415793482963,
+      0.08554821486874875,
+      0.031471429479129766,
+      0.011577691889648712,
+      0.0042591948224191085,
+      0.0015668702111118421,
+      0.0005764193376520043,
+      0.0002120528238158323,
+      7.80098743241947e-05,
+      2.8698228972239195e-05,
+      1.0557488436917449e-05,
+      3.8838829463471556e-06,
+      1.4288006878774864e-06,
+      5.256263986017421e-07,
+      1.9336714578256666e-07,
+      7.113579753140744e-08,
+      2.616939744313904e-08,
+      9.627183307175361e-09,
+      3.54164281509871e-09,
+      1.3028975796473672e-09,
+      4.793092335042982e-10,
+      1.7632801296987357e-10,
+      6.486745087422792e-11,
+      2.3863401577826956e-11,
+      8.778854836900696e-12,
+      3.2295602115242415e-12,
+      1.188088805845063e-12,
+      4.3707344595632803e-13,
+      1.6079033504929054e-13,
+      5.915145860370198e-14,
+      2.176060553560559e-14,
+      8.005279403990778e-15,
+      2.9449777135613847e-15,
+      1.083396755527314e-15,
+      3.9855939299034196e-16,
+      1.466218067669163e-16,
+      5.393914833696036e-17,
+      1.984310374746451e-17,
+      7.299869917724197e-18,
+      2.6854720659566e-18,
+      9.879299629056328e-19,
+      3.6343912267024794e-19,
+      1.3370178134777008e-19,
+      4.918613660584403e-20,
+      1.8094568447940125e-20,
+      6.656619728866625e-21,
+      2.448833545946252e-21,
+      9.008755164045887e-22,
+      5.242885663363465e-22
+    ],
+    "tv": 0.9937581868279324
+  },
+  {
+    "id": "P5_d00_forward",
+    "setting": "P5_d00",
+    "template": "P5",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 11.659144011798311
+      }
+    ],
+    "failure": "ValueError: count_tail_not_converged",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "P5_d00_reverse",
+    "setting": "P5_d00",
+    "template": "P5",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                },
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "multiply",
+        "partial_program": "lambda x: exp(negate((?[Real]*?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate((p0*?[Real])))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate((p0*x)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": -1.0
+      }
+    ],
+    "failure": "ValueError: nonfinite_or_overflow",
+    "program": "lambda x: exp(negate((p0*x)))",
+    "tv": 1.0
+  },
+  {
+    "id": "I1_d00_forward",
+    "setting": "I1_d00",
+    "template": "I1",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.29286445646252374
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997
+    ],
+    "tv": 0.7021857686843234
+  },
+  {
+    "id": "I1_d00_reverse",
+    "setting": "I1_d00",
+    "template": "I1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "param",
+          "name": "p0"
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(p0)"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(p0)",
+    "probabilities": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "tv": 0.7021857686843235
+  },
+  {
+    "id": "I2_d00_forward",
+    "setting": "I2_d00",
+    "template": "I2",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "tv": 0.6907985118355533
+  },
+  {
+    "id": "I2_d00_reverse",
+    "setting": "I2_d00",
+    "template": "I2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "param",
+          "name": "p0"
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(p0)"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(p0)",
+    "probabilities": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "tv": 0.6907985118355533
+  },
+  {
+    "id": "I3_d00_forward",
+    "setting": "I3_d00",
+    "template": "I3",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 1.0
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ],
+    "tv": 0.7926890307515427
+  },
+  {
+    "id": "I3_d00_reverse",
+    "setting": "I3_d00",
+    "template": "I3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "square",
+          "args": [
+            {
+              "op": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "square",
+        "partial_program": "lambda x: exp(square(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "x",
+        "partial_program": "lambda x: exp(square(x))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": "ValueError: nonfinite_or_overflow",
+    "program": "lambda x: exp(square(x))",
+    "tv": 1.0
+  },
+  {
+    "id": "I4_d00_forward",
+    "setting": "I4_d00",
+    "template": "I4",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 21.544346900318867
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997
+    ],
+    "tv": 0.6790323037757625
+  },
+  {
+    "id": "I4_d00_reverse",
+    "setting": "I4_d00",
+    "template": "I4",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 21.544346900318867
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997
+    ],
+    "tv": 0.6790323037757625
+  },
+  {
+    "id": "I5_d00_forward",
+    "setting": "I5_d00",
+    "template": "I5",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 11.659144011798311
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004
+    ],
+    "tv": 0.7215159223834775
+  },
+  {
+    "id": "I5_d00_reverse",
+    "setting": "I5_d00",
+    "template": "I5",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 11.659144011798311
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004,
+      0.020000000000000004
+    ],
+    "tv": 0.7215159223834775
+  },
+  {
+    "id": "R1_d00_forward",
+    "setting": "R1_d00",
+    "template": "R1",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "R1_d00_reverse",
+    "setting": "R1_d00",
+    "template": "R1",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(square(x)))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(square(x)))",
+    "probabilities": [
+      0.16799597142736347,
+      0.16063078803176392,
+      0.1468549603277962,
+      0.12837437106100225,
+      0.10729954280558922,
+      0.08575257876931694,
+      0.06552789366726462,
+      0.04787787213953866,
+      0.033448217893088675,
+      0.022342950352586696,
+      0.01427043854804956,
+      0.008714916612370418,
+      0.005088831956458408,
+      0.002841199751477899,
+      0.0015167500696518343,
+      0.000774202690036072,
+      0.0003778535540058884,
+      0.00017632760269866603,
+      7.867645997912558e-05,
+      3.3565782962813556e-05,
+      1.3692285683369485e-05,
+      5.340501518777777e-06,
+      1.9916580029643794e-06,
+      7.10188800466098e-07,
+      2.421357364378896e-07,
+      7.893500797256474e-08,
+      2.460400366369076e-08,
+      7.33275075394886e-09,
+      2.0895497807499665e-09,
+      5.69328354687921e-10,
+      1.4831901170337785e-10,
+      3.6944888865989505e-11,
+      8.799034982070702e-12,
+      2.0037265810957347e-12,
+      4.362788890866605e-13,
+      9.082634587419386e-14,
+      1.8079272977930914e-14,
+      3.4408926545609103e-15,
+      6.261550472098752e-16,
+      1.0894637826387137e-16,
+      1.812439021558358e-17,
+      2.8829243281758553e-18,
+      4.384517895518942e-19,
+      6.375712750910147e-20,
+      8.864483789214662e-21,
+      1.178407470064566e-21,
+      1.4978018551979607e-22,
+      1.8202439210447836e-23,
+      2.1150501320384704e-24,
+      2.6274443428516055e-25
+    ],
+    "tv": 0.6909242552664909
+  },
+  {
+    "id": "R2_d00_forward",
+    "setting": "R2_d00",
+    "template": "R2",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "R2_d00_reverse",
+    "setting": "R2_d00",
+    "template": "R2",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(square(x)))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(square(x)))",
+    "probabilities": [
+      0.16799597142736347,
+      0.16063078803176392,
+      0.1468549603277962,
+      0.12837437106100225,
+      0.10729954280558922,
+      0.08575257876931694,
+      0.06552789366726462,
+      0.04787787213953866,
+      0.033448217893088675,
+      0.022342950352586696,
+      0.01427043854804956,
+      0.008714916612370418,
+      0.005088831956458408,
+      0.002841199751477899,
+      0.0015167500696518343,
+      0.000774202690036072,
+      0.0003778535540058884,
+      0.00017632760269866603,
+      7.867645997912558e-05,
+      3.3565782962813556e-05,
+      1.3692285683369485e-05,
+      5.340501518777777e-06,
+      1.9916580029643794e-06,
+      7.10188800466098e-07,
+      2.421357364378896e-07,
+      7.893500797256474e-08,
+      2.460400366369076e-08,
+      7.33275075394886e-09,
+      2.0895497807499665e-09,
+      5.69328354687921e-10,
+      1.4831901170337785e-10,
+      3.6944888865989505e-11,
+      8.799034982070702e-12,
+      2.0037265810957347e-12,
+      4.362788890866605e-13,
+      9.082634587419386e-14,
+      1.8079272977930914e-14,
+      3.4408926545609103e-15,
+      6.261550472098752e-16,
+      1.0894637826387137e-16,
+      1.812439021558358e-17,
+      2.8829243281758553e-18,
+      4.384517895518942e-19,
+      6.375712750910147e-20,
+      8.864483789214662e-21,
+      1.178407470064566e-21,
+      1.4978018551979607e-22,
+      1.8202439210447836e-23,
+      2.1150501320384704e-24,
+      2.6274443428516055e-25
+    ],
+    "tv": 0.6092316010288342
+  },
+  {
+    "id": "R3_d00_forward",
+    "setting": "R3_d00",
+    "template": "R3",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "sqrt",
+              "args": [
+                {
+                  "op": "square",
+                  "args": [
+                    {
+                      "op": "subtract",
+                      "args": [
+                        {
+                          "op": "x"
+                        },
+                        {
+                          "op": "param",
+                          "name": "p0"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "sqrt",
+        "partial_program": "lambda x: exp(negate(sqrt(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(sqrt(square(?[Real]))))"
+      },
+      {
+        "step": 5,
+        "action": "subtract",
+        "partial_program": "lambda x: exp(negate(sqrt(square((?[Real]-?[Real])))))"
+      },
+      {
+        "step": 6,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(sqrt(square((x-?[Real])))))"
+      },
+      {
+        "step": 7,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(sqrt(square((x-p0)))))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 6.309573444801943
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: exp(negate(sqrt(square((x-p0)))))",
+    "probabilities": [
+      0.00014730674159728932,
+      0.00017114601657245755,
+      0.00019884330256042336,
+      0.00023102295785188044,
+      0.00026841038328868764,
+      0.00031184837440862025,
+      0.000362316119927086,
+      0.00042095127482373514,
+      0.0004890756056103398,
+      0.0005682247858811664,
+      0.0006601830138036848,
+      0.0007670232319046797,
+      0.0008911538557949754,
+      0.0010353730652019446,
+      0.0012029318811501608,
+      0.0013976074511898068,
+      0.001623788194684514,
+      0.0018865727275224093,
+      0.0021918847962328365,
+      0.002546606812378806,
+      0.002958734997386819,
+      0.0034375596351225815,
+      0.003993874495505959,
+      0.004640220150037968,
+      0.005391166664111899,
+      0.006263642038620398,
+      0.0072773138046615645,
+      0.00845503237333508,
+      0.009823346134716823,
+      0.01141309991748659,
+      0.013260130299815176,
+      0.015406073445364226,
+      0.01789930367481106,
+      0.02079602393038757,
+      0.02416153271492123,
+      0.028071696064994957,
+      0.032614657739772145,
+      0.03789282617693033,
+      0.04402518300610807,
+      0.05114996515887592,
+      0.059427781035940284,
+      0.06904523097691434,
+      0.07033410215960251,
+      0.060576601269364004,
+      0.05213876389726223,
+      0.04487624996731618,
+      0.038625346298913996,
+      0.03324514365165516,
+      0.02861436031837664,
+      0.17681276740930277
+    ],
+    "tv": 0.9426071353705614
+  },
+  {
+    "id": "R3_d00_reverse",
+    "setting": "R3_d00",
+    "template": "R3",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "sqrt",
+              "args": [
+                {
+                  "op": "square",
+                  "args": [
+                    {
+                      "op": "x"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "sqrt",
+        "partial_program": "lambda x: exp(negate(sqrt(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(sqrt(square(?[Real]))))"
+      },
+      {
+        "step": 5,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(sqrt(square(x))))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(sqrt(square(x))))",
+    "probabilities": [
+      0.1392920235749422,
+      0.11988975574333995,
+      0.10319006905994454,
+      0.08881651552774687,
+      0.07644508335301174,
+      0.06579689300041557,
+      0.05663191062944381,
+      0.04874353719895323,
+      0.04195395126631057,
+      0.036110100497461724,
+      0.0310802515276757,
+      0.02675102039916756,
+      0.023024816635072987,
+      0.01981764333353168,
+      0.017057203691117566,
+      0.01468127127245182,
+      0.012636287288259348,
+      0.01087615326140338,
+      0.009361191864911326,
+      0.008057252506974517,
+      0.0069349415008237575,
+      0.005968959465800172,
+      0.00513753102317206,
+      0.0044219139307753825,
+      0.0038059765912834623,
+      0.0032758344102047175,
+      0.0028195368063108762,
+      0.002426797819015811,
+      0.002088764239997829,
+      0.001797816042237567,
+      0.001547394607698794,
+      0.0013318548815234828,
+      0.0011463381199679115,
+      0.0009866623635364801,
+      0.0008492281663342539,
+      0.0007309374565687142,
+      0.0006291236991365401,
+      0.0005414917860048582,
+      0.00046606629938302895,
+      0.0004011469814218846,
+      0.0003452704066286487,
+      0.0002971769930088027,
+      0.00025578260829269006,
+      0.00022015413118832306,
+      0.0001894884167567195,
+      0.00016309419174266316,
+      0.00014037647174150876,
+      0.00012082314893032257,
+      0.00010399344802112201,
+      0.0006425923603555579
+    ],
+    "tv": 0.3986219036570442
+  },
+  {
+    "id": "R4_d00_forward",
+    "setting": "R4_d00",
+    "template": "R4",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "sqrt",
+              "args": [
+                {
+                  "op": "square",
+                  "args": [
+                    {
+                      "op": "param",
+                      "name": "p0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "sqrt",
+        "partial_program": "lambda x: exp(negate(sqrt(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(sqrt(square(?[Real]))))"
+      },
+      {
+        "step": 5,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(sqrt(square(p0))))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(sqrt(square(p0))))",
+    "tv": 1.0
+  },
+  {
+    "id": "R4_d00_reverse",
+    "setting": "R4_d00",
+    "template": "R4",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "param",
+                  "name": "p0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: exp(negate(square(p0)))"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "IntegrationWarning: The integral is probably divergent, or slowly convergent.",
+    "program": "lambda x: exp(negate(square(p0)))",
+    "tv": 1.0
+  },
+  {
+    "id": "R5_d00_forward",
+    "setting": "R5_d00",
+    "template": "R5",
+    "order": "forward",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(square(x)))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(square(x)))",
+    "probabilities": [
+      0.16799597142736347,
+      0.16063078803176392,
+      0.1468549603277962,
+      0.12837437106100225,
+      0.10729954280558922,
+      0.08575257876931694,
+      0.06552789366726462,
+      0.04787787213953866,
+      0.033448217893088675,
+      0.022342950352586696,
+      0.01427043854804956,
+      0.008714916612370418,
+      0.005088831956458408,
+      0.002841199751477899,
+      0.0015167500696518343,
+      0.000774202690036072,
+      0.0003778535540058884,
+      0.00017632760269866603,
+      7.867645997912558e-05,
+      3.3565782962813556e-05,
+      1.3692285683369485e-05,
+      5.340501518777777e-06,
+      1.9916580029643794e-06,
+      7.10188800466098e-07,
+      2.421357364378896e-07,
+      7.893500797256474e-08,
+      2.460400366369076e-08,
+      7.33275075394886e-09,
+      2.0895497807499665e-09,
+      5.69328354687921e-10,
+      1.4831901170337785e-10,
+      3.6944888865989505e-11,
+      8.799034982070702e-12,
+      2.0037265810957347e-12,
+      4.362788890866605e-13,
+      9.082634587419386e-14,
+      1.8079272977930914e-14,
+      3.4408926545609103e-15,
+      6.261550472098752e-16,
+      1.0894637826387137e-16,
+      1.812439021558358e-17,
+      2.8829243281758553e-18,
+      4.384517895518942e-19,
+      6.375712750910147e-20,
+      8.864483789214662e-21,
+      1.178407470064566e-21,
+      1.4978018551979607e-22,
+      1.8202439210447836e-23,
+      2.1150501320384704e-24,
+      2.6274443428516055e-25
+    ],
+    "tv": 0.6302256426447295
+  },
+  {
+    "id": "R5_d00_reverse",
+    "setting": "R5_d00",
+    "template": "R5",
+    "order": "reverse",
+    "ast": {
+      "op": "exp",
+      "args": [
+        {
+          "op": "negate",
+          "args": [
+            {
+              "op": "square",
+              "args": [
+                {
+                  "op": "x"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "exp",
+        "partial_program": "lambda x: exp(?[Real])"
+      },
+      {
+        "step": 2,
+        "action": "negate",
+        "partial_program": "lambda x: exp(negate(?[Real]))"
+      },
+      {
+        "step": 3,
+        "action": "square",
+        "partial_program": "lambda x: exp(negate(square(?[Real])))"
+      },
+      {
+        "step": 4,
+        "action": "x",
+        "partial_program": "lambda x: exp(negate(square(x)))"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: exp(negate(square(x)))",
+    "probabilities": [
+      0.16799597142736347,
+      0.16063078803176392,
+      0.1468549603277962,
+      0.12837437106100225,
+      0.10729954280558922,
+      0.08575257876931694,
+      0.06552789366726462,
+      0.04787787213953866,
+      0.033448217893088675,
+      0.022342950352586696,
+      0.01427043854804956,
+      0.008714916612370418,
+      0.005088831956458408,
+      0.002841199751477899,
+      0.0015167500696518343,
+      0.000774202690036072,
+      0.0003778535540058884,
+      0.00017632760269866603,
+      7.867645997912558e-05,
+      3.3565782962813556e-05,
+      1.3692285683369485e-05,
+      5.340501518777777e-06,
+      1.9916580029643794e-06,
+      7.10188800466098e-07,
+      2.421357364378896e-07,
+      7.893500797256474e-08,
+      2.460400366369076e-08,
+      7.33275075394886e-09,
+      2.0895497807499665e-09,
+      5.69328354687921e-10,
+      1.4831901170337785e-10,
+      3.6944888865989505e-11,
+      8.799034982070702e-12,
+      2.0037265810957347e-12,
+      4.362788890866605e-13,
+      9.082634587419386e-14,
+      1.8079272977930914e-14,
+      3.4408926545609103e-15,
+      6.261550472098752e-16,
+      1.0894637826387137e-16,
+      1.812439021558358e-17,
+      2.8829243281758553e-18,
+      4.384517895518942e-19,
+      6.375712750910147e-20,
+      8.864483789214662e-21,
+      1.178407470064566e-21,
+      1.4978018551979607e-22,
+      1.8202439210447836e-23,
+      2.1150501320384704e-24,
+      2.6274443428516055e-25
+    ],
+    "tv": 0.6302256426447295
+  },
+  {
+    "id": "U1_d00_forward",
+    "setting": "U1_d00",
+    "template": "U1",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 3.414548873833601
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000004,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928
+    ],
+    "tv": 0.2202909916417295
+  },
+  {
+    "id": "U1_d00_reverse",
+    "setting": "U1_d00",
+    "template": "U1",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 3.414548873833601
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000004,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928
+    ],
+    "tv": 0.2202909916417295
+  },
+  {
+    "id": "U2_d00_forward",
+    "setting": "U2_d00",
+    "template": "U2",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 6.309573444801943
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000018,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.01999999999999993
+    ],
+    "tv": 0.6200000000000001
+  },
+  {
+    "id": "U2_d00_reverse",
+    "setting": "U2_d00",
+    "template": "U2",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 6.309573444801943
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000018,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.020000000000000108,
+      0.01999999999999993,
+      0.01999999999999993
+    ],
+    "tv": 0.6200000000000001
+  },
+  {
+    "id": "U3_d00_forward",
+    "setting": "U3_d00",
+    "template": "U3",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 3.414548873833601
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000004,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928
+    ],
+    "tv": 0.41999999999999993
+  },
+  {
+    "id": "U3_d00_reverse",
+    "setting": "U3_d00",
+    "template": "U3",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "U4_d00_forward",
+    "setting": "U4_d00",
+    "template": "U4",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "U4_d00_reverse",
+    "setting": "U4_d00",
+    "template": "U4",
+    "order": "reverse",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 0.0
+      }
+    ],
+    "failure": "ValueError: zero_or_invalid_normalizer",
+    "program": "lambda x: p0",
+    "tv": 1.0
+  },
+  {
+    "id": "U5_d00_forward",
+    "setting": "U5_d00",
+    "template": "U5",
+    "order": "forward",
+    "ast": {
+      "op": "param",
+      "name": "p0"
+    },
+    "parameters": [
+      {
+        "name": "p0",
+        "kind": "real"
+      }
+    ],
+    "history": [
+      {
+        "step": 1,
+        "action": "new_real_parameter",
+        "partial_program": "lambda x: p0"
+      }
+    ],
+    "parameter_decisions": [
+      {
+        "parameter": "p0",
+        "value": 3.414548873833601
+      }
+    ],
+    "failure": null,
+    "program": "lambda x: p0",
+    "probabilities": [
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.019999999999999993,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.019999999999999973,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.020000000000000014,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.020000000000000104,
+      0.019999999999999928,
+      0.019999999999999928
+    ],
+    "tv": 0.6244907538313635
+  },
+  {
+    "id": "U5_d00_reverse",
+    "setting": "U5_d00",
+    "template": "U5",
+    "order": "reverse",
+    "ast": {
+      "op": "constant",
+      "value": 1
+    },
+    "parameters": [],
+    "history": [
+      {
+        "step": 1,
+        "action": "one",
+        "partial_program": "lambda x: 1"
+      }
+    ],
+    "parameter_decisions": [],
+    "failure": null,
+    "program": "lambda x: 1",
+    "probabilities": [
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000018,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.019999999999999997,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.019999999999999973,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999928,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999928,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999928,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.020000000000000018,
+      0.019999999999999928,
+      0.020000000000000108,
+      0.019999999999999928,
+      0.019999999999999928,
+      0.020000000000000108,
+      0.019999999999999928,
+      0.020000000000000108,
+      0.019999999999999928,
+      0.020000000000000108,
+      0.019999999999999928,
+      0.019999999999999928
+    ],
+    "tv": 0.6244907538313635
+  }
+]

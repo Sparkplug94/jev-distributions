@@ -1,0 +1,67 @@
+{
+  "case_id": "R3B_d14",
+  "request_sha256": "aa6c0de6d06e3132cb1008ebaf1c02d5c8bfb45732ba5f5149ddc92ceb3276ac",
+  "timestamp": "2026-10-01T19:41:15.112266+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 384 to 552",
+        "confidence": 0.19,
+        "probabilities": {
+          "from 1.64 to 2.36": 0.01,
+          "from 20.9 to 30.1": 0.02,
+          "from 267 to 384": 0.09999999999999999,
+          "from 3.4 to 4.89": 0.01,
+          "from 7040 to 10100": 0.01,
+          "from 43300 to 62300": 0.0,
+          "from 20900 to 30100": 0.0,
+          "from 4890 to 7040": 0.01,
+          "from 1640 to 2360": 0.02,
+          "from 89.7 to 129": 0.02,
+          "from 43.3 to 62.3": 0.02,
+          "from 3400 to 4890": 0.01,
+          "from 0.794 to 1.14": 0.01,
+          "from 10100 to 14600": 0.0,
+          "794000 or more": 0.0,
+          "from 2.36 to 3.4": 0.01,
+          "from 7.04 to 10.1": 0.0,
+          "from 794 to 1140": 0.15000000000000002,
+          "from 1.14 to 1.64": 0.01,
+          "from 129 to 186": 0.02,
+          "below 0.794": 0.0,
+          "from 1140 to 1640": 0.04,
+          "from 267000 to 384000": 0.0,
+          "from 30100 to 43300": 0.0,
+          "from 384000 to 552000": 0.0,
+          "from 14600 to 20900": 0.0,
+          "from 129000 to 186000": 0.0,
+          "from 30.1 to 43.3": 0.01,
+          "from 2360 to 3400": 0.01,
+          "from 4.89 to 7.04": 0.02,
+          "from 89700 to 129000": 0.0,
+          "from 186000 to 267000": 0.0,
+          "from 384 to 552": 0.22,
+          "from 552 to 794": 0.18000000000000002,
+          "from 186 to 267": 0.02,
+          "from 552000 to 794000": 0.0,
+          "from 62.3 to 89.7": 0.05,
+          "from 14.6 to 20.9": 0.01,
+          "from 62300 to 89700": 0.0,
+          "from 10.1 to 14.6": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1025,
+      "output_tokens": 760
+    }
+  },
+  "latency_seconds": 0.18161908397451043,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "case_id": "B5_d15",
+  "request_sha256": "4f600ac37c608b334a8325d821745dfd6784ba139b42b043491a4a06190fce1b",
+  "timestamp": "2026-09-30T11:55:53.726629+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "The level at 34.561 meV",
+        "confidence": 0.71,
+        "probabilities": {
+          "The level at 72.057 meV": 0.03,
+          "The level at 74.96 meV": 0.02,
+          "The level at 36.793 meV": 0.05,
+          "The level at 34.561 meV": 0.76,
+          "The level at 39.186 meV": 0.06,
+          "The level at 86.403 meV": 0.02,
+          "The level at 57.993 meV": 0.06
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 482,
+      "output_tokens": 153
+    }
+  },
+  "latency_seconds": 0.128073624917306,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

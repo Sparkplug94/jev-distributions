@@ -1,0 +1,30 @@
+{
+  "case_id": "B4_d12",
+  "request_sha256": "7454c999d43f98bf0441601483723384df3d28f31d58d31825b033bb1e28633c",
+  "timestamp": "2026-09-30T11:55:53.130485+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "Configuration A (energy 0 meV)",
+        "confidence": 0.84,
+        "probabilities": {
+          "Configuration C (energy 17.15 meV)": 0.03,
+          "Configuration B (energy 8.5752 meV)": 0.08,
+          "Configuration A (energy 0 meV)": 0.89
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 386,
+      "output_tokens": 76
+    }
+  },
+  "latency_seconds": 0.1274473749799654,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

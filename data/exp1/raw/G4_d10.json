@@ -1,0 +1,77 @@
+{
+  "case_id": "G4_d10",
+  "request_sha256": "975b8dbd05a11a8caf271d8eea71ea637d25a5ba610f14845a1e86c6fa5bc7ea",
+  "timestamp": "2026-09-30T11:55:47.554609+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from -0.25 to 0 micrometers",
+        "confidence": 0.2,
+        "probabilities": {
+          "from -0.75 to -0.5 micrometers": 0.01,
+          "from 0.25 to 0.5 micrometers": 0.02,
+          "from -2.5 to -2.25 micrometers": 0.02,
+          "from 0.75 to 1 micrometers": 0.01,
+          "from 1 to 1.25 micrometers": 0.01,
+          "from 3.25 to 3.5 micrometers": 0.01,
+          "from 5.5 to 5.75 micrometers": 0.01,
+          "from 4.25 to 4.5 micrometers": 0.01,
+          "from -1.75 to -1.5 micrometers": 0.02,
+          "from 2.25 to 2.5 micrometers": 0.03,
+          "from -6 to -5.75 micrometers": 0.01,
+          "from -4 to -3.75 micrometers": 0.01,
+          "from -2.25 to -2 micrometers": 0.02,
+          "from -3.75 to -3.5 micrometers": 0.01,
+          "from 5 to 5.25 micrometers": 0.01,
+          "6 micrometers or more": 0.01,
+          "from -5.25 to -5 micrometers": 0.01,
+          "from 0.5 to 0.75 micrometers": 0.02,
+          "from -5 to -4.75 micrometers": 0.01,
+          "from 0 to 0.25 micrometers": 0.12,
+          "from -1 to -0.75 micrometers": 0.01,
+          "from -0.5 to -0.25 micrometers": 0.01,
+          "from -3.25 to -3 micrometers": 0.01,
+          "from -1.5 to -1.25 micrometers": 0.01,
+          "from -2.75 to -2.5 micrometers": 0.01,
+          "from 3.5 to 3.75 micrometers": 0.01,
+          "from 5.25 to 5.5 micrometers": 0.01,
+          "from 4.5 to 4.75 micrometers": 0.01,
+          "below -6 micrometers": 0.01,
+          "from -4.5 to -4.25 micrometers": 0.01,
+          "from -4.75 to -4.5 micrometers": 0.01,
+          "from -0.25 to 0 micrometers": 0.19999999999999998,
+          "from 4 to 4.25 micrometers": 0.01,
+          "from 2.75 to 3 micrometers": 0.02,
+          "from 1.5 to 1.75 micrometers": 0.01,
+          "from 3 to 3.25 micrometers": 0.03,
+          "from 4.75 to 5 micrometers": 0.01,
+          "from -4.25 to -4 micrometers": 0.01,
+          "from -5.75 to -5.5 micrometers": 0.01,
+          "from -2 to -1.75 micrometers": 0.01,
+          "from 1.75 to 2 micrometers": 0.03,
+          "from -3 to -2.75 micrometers": 0.01,
+          "from 2.5 to 2.75 micrometers": 0.02,
+          "from 1.25 to 1.5 micrometers": 0.04,
+          "from -3.5 to -3.25 micrometers": 0.01,
+          "from 5.75 to 6 micrometers": 0.01,
+          "from -1.25 to -1 micrometers": 0.02,
+          "from 3.75 to 4 micrometers": 0.02,
+          "from -5.5 to -5.25 micrometers": 0.01,
+          "from 2 to 2.25 micrometers": 0.03
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1221,
+      "output_tokens": 964
+    }
+  },
+  "latency_seconds": 0.2598378749098629,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

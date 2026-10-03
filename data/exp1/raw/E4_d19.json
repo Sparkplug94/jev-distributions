@@ -1,0 +1,77 @@
+{
+  "case_id": "E4_d19",
+  "request_sha256": "f2c97a93f6177f138b4edc6010010e457296ecbbaf71d369e65d454f1a10a882",
+  "timestamp": "2026-09-30T11:55:59.084435+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 0 to 10 meV",
+        "confidence": 0.05,
+        "probabilities": {
+          "from 340 to 350 meV": 0.01,
+          "from 210 to 220 meV": 0.01,
+          "from 260 to 270 meV": 0.02,
+          "from 430 to 440 meV": 0.01,
+          "from 440 to 450 meV": 0.01,
+          "from 30 to 40 meV": 0.03,
+          "from 110 to 120 meV": 0.02,
+          "from 460 to 470 meV": 0.01,
+          "from 200 to 210 meV": 0.02,
+          "from 270 to 280 meV": 0.01,
+          "from 180 to 190 meV": 0.01,
+          "from 320 to 330 meV": 0.02,
+          "from 310 to 320 meV": 0.01,
+          "from 410 to 420 meV": 0.06999999999999999,
+          "from 360 to 370 meV": 0.01,
+          "from 10 to 20 meV": 0.02,
+          "from 20 to 30 meV": 0.03,
+          "490 meV or more": 0.06,
+          "from 160 to 170 meV": 0.01,
+          "from 140 to 150 meV": 0.01,
+          "from 280 to 290 meV": 0.01,
+          "from 240 to 250 meV": 0.01,
+          "from 400 to 410 meV": 0.02,
+          "from 300 to 310 meV": 0.03,
+          "from 0 to 10 meV": 0.08,
+          "from 80 to 90 meV": 0.02,
+          "from 230 to 240 meV": 0.01,
+          "from 480 to 490 meV": 0.01,
+          "from 130 to 140 meV": 0.02,
+          "from 250 to 260 meV": 0.02,
+          "from 150 to 160 meV": 0.01,
+          "from 390 to 400 meV": 0.02,
+          "from 170 to 180 meV": 0.01,
+          "from 40 to 50 meV": 0.02,
+          "from 220 to 230 meV": 0.01,
+          "from 60 to 70 meV": 0.03,
+          "from 380 to 390 meV": 0.01,
+          "from 370 to 380 meV": 0.01,
+          "from 70 to 80 meV": 0.01,
+          "from 120 to 130 meV": 0.02,
+          "from 290 to 300 meV": 0.02,
+          "from 420 to 430 meV": 0.03,
+          "from 450 to 460 meV": 0.01,
+          "from 330 to 340 meV": 0.01,
+          "from 350 to 360 meV": 0.02,
+          "from 100 to 110 meV": 0.04,
+          "from 190 to 200 meV": 0.01,
+          "from 90 to 100 meV": 0.04,
+          "from 50 to 60 meV": 0.03,
+          "from 470 to 480 meV": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1134,
+      "output_tokens": 900
+    }
+  },
+  "latency_seconds": 0.162071792059578,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

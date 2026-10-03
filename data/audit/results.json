@@ -1,0 +1,484 @@
+{
+  "exp1_centres": {
+    "B1": {
+      "centre": "levels",
+      "spike_at_median": 0.85,
+      "spike_percentile": 22.91632975492793,
+      "spike_at_menu_middle": 0.25
+    },
+    "B2": {
+      "centre": "levels",
+      "spike_at_median": 0.9,
+      "spike_percentile": 29.857602823650033,
+      "spike_at_menu_middle": 0.1
+    },
+    "B3": {
+      "centre": "levels",
+      "spike_at_median": 0.65,
+      "spike_percentile": 42.495601914039696,
+      "spike_at_menu_middle": 0.2
+    },
+    "B4": {
+      "centre": "levels",
+      "spike_at_median": 1.0,
+      "spike_percentile": 36.82806588283812,
+      "spike_at_menu_middle": 1.0
+    },
+    "B5": {
+      "centre": "levels",
+      "spike_at_median": 0.85,
+      "spike_percentile": 22.96234236274215,
+      "spike_at_menu_middle": 0.15
+    },
+    "E1": {
+      "centre": "physics",
+      "spike_at_median": 0.6,
+      "spike_percentile": 42.816188551803855,
+      "spike_at_menu_middle": 0.0
+    },
+    "E2": {
+      "centre": "physics",
+      "spike_at_median": 0.0,
+      "spike_percentile": 84.4884577012622,
+      "spike_at_menu_middle": 0.0
+    },
+    "E3": {
+      "centre": "physics",
+      "spike_at_median": 0.75,
+      "spike_percentile": 21.15661539246095,
+      "spike_at_menu_middle": 0.0
+    },
+    "E4": {
+      "centre": "physics",
+      "spike_at_median": 0.05,
+      "spike_percentile": 99.89395540913843,
+      "spike_at_menu_middle": 0.0
+    },
+    "E5": {
+      "centre": "physics",
+      "spike_at_median": 0.0,
+      "spike_percentile": 99.98843064665941,
+      "spike_at_menu_middle": 0.05
+    },
+    "G1": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 46.255525150400274,
+      "spike_at_menu_middle": 1.0
+    },
+    "G2": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 48.137268268032415,
+      "spike_at_menu_middle": 0.55
+    },
+    "G3": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 46.58208778448835,
+      "spike_at_menu_middle": 1.0
+    },
+    "G4": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 46.569819835450275,
+      "spike_at_menu_middle": 1.0
+    },
+    "G5": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 46.08944671935036,
+      "spike_at_menu_middle": 1.0
+    },
+    "I1": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 52.061409372254,
+      "spike_at_menu_middle": 0.0
+    },
+    "I2": {
+      "centre": "physics",
+      "spike_at_median": 0.2,
+      "spike_percentile": 86.84279077226796,
+      "spike_at_menu_middle": 0.4
+    },
+    "I3": {
+      "centre": "one_step",
+      "spike_at_median": 0.95,
+      "spike_percentile": 50.4489834932012,
+      "spike_at_menu_middle": 0.0
+    },
+    "I4": {
+      "centre": "one_step",
+      "spike_at_median": 0.95,
+      "spike_percentile": 52.28430937780551,
+      "spike_at_menu_middle": 0.05
+    },
+    "I5": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 50.84560731503099,
+      "spike_at_menu_middle": 0.15
+    },
+    "L1": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 56.36090173172596,
+      "spike_at_menu_middle": 1.0
+    },
+    "L2": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 43.074918723415465,
+      "spike_at_menu_middle": 1.0
+    },
+    "L3": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 50.70379361486695,
+      "spike_at_menu_middle": 0.25
+    },
+    "L4": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 44.09608212311067,
+      "spike_at_menu_middle": 1.0
+    },
+    "L5": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 43.52509886002757,
+      "spike_at_menu_middle": 1.0
+    },
+    "M1": {
+      "centre": "physics",
+      "spike_at_median": 0.35,
+      "spike_percentile": 48.13176772054888,
+      "spike_at_menu_middle": 0.0
+    },
+    "M2": {
+      "centre": "physics",
+      "spike_at_median": 0.35,
+      "spike_percentile": 32.26207381340597,
+      "spike_at_menu_middle": 0.0
+    },
+    "M3": {
+      "centre": "physics",
+      "spike_at_median": 0.05,
+      "spike_percentile": 78.44798430099917,
+      "spike_at_menu_middle": 0.0
+    },
+    "M4": {
+      "centre": "physics",
+      "spike_at_median": 0.0,
+      "spike_percentile": 7.891969001317481,
+      "spike_at_menu_middle": 0.0
+    },
+    "M5": {
+      "centre": "physics",
+      "spike_at_median": 0.1,
+      "spike_percentile": 31.99490987089686,
+      "spike_at_menu_middle": 0.0
+    },
+    "P1": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 49.12368586109031,
+      "spike_at_menu_middle": 0.0
+    },
+    "P2": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 50.91147097516183,
+      "spike_at_menu_middle": 0.05
+    },
+    "P3": {
+      "centre": "one_step",
+      "spike_at_median": 0.7,
+      "spike_percentile": 53.87289200460471,
+      "spike_at_menu_middle": 0.0
+    },
+    "P4": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 49.99924488230046,
+      "spike_at_menu_middle": 0.0
+    },
+    "P5": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 51.000314441510454,
+      "spike_at_menu_middle": 0.0
+    },
+    "R1": {
+      "centre": "physics",
+      "spike_at_median": 0.1,
+      "spike_percentile": 99.99551304358286,
+      "spike_at_menu_middle": 0.0
+    },
+    "R2": {
+      "centre": "physics",
+      "spike_at_median": 0.0,
+      "spike_percentile": 99.99987783969421,
+      "spike_at_menu_middle": 0.0
+    },
+    "R3": {
+      "centre": "physics",
+      "spike_at_median": 0.0,
+      "spike_percentile": 99.99993963578007,
+      "spike_at_menu_middle": 0.0
+    },
+    "R4": {
+      "centre": "physics",
+      "spike_at_median": 0.0,
+      "spike_percentile": 17.054056977485157,
+      "spike_at_menu_middle": 0.0
+    },
+    "R5": {
+      "centre": "physics",
+      "spike_at_median": 0.35,
+      "spike_percentile": 57.78828541261241,
+      "spike_at_menu_middle": 0.0
+    },
+    "U1": {
+      "centre": "one_step",
+      "spike_at_median": 0.95,
+      "spike_percentile": 49.71700791471278,
+      "spike_at_menu_middle": 0.1
+    },
+    "U2": {
+      "centre": "one_step",
+      "spike_at_median": 0.95,
+      "spike_percentile": 51.35021371343913,
+      "spike_at_menu_middle": 0.0
+    },
+    "U3": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 49.84079306134899,
+      "spike_at_menu_middle": 0.05
+    },
+    "U4": {
+      "centre": "one_step",
+      "spike_at_median": 1.0,
+      "spike_percentile": 49.494827202610566,
+      "spike_at_menu_middle": 0.05
+    },
+    "U5": {
+      "centre": "one_step",
+      "spike_at_median": 0.95,
+      "spike_percentile": 50.575585730903555,
+      "spike_at_menu_middle": 0.05
+    },
+    "X1": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 50.04932381485716,
+      "spike_at_menu_middle": 0.0
+    },
+    "X2": {
+      "centre": "written",
+      "spike_at_median": 1.0,
+      "spike_percentile": 48.74298947773475,
+      "spike_at_menu_middle": 0.0
+    },
+    "X3": {
+      "centre": "one_step",
+      "spike_at_median": 0.3,
+      "spike_percentile": 62.48542934626907,
+      "spike_at_menu_middle": 0.0
+    },
+    "X4": {
+      "centre": "one_step",
+      "spike_at_median": 0.85,
+      "spike_percentile": 43.56360094859407,
+      "spike_at_menu_middle": 0.0
+    },
+    "X5": {
+      "centre": "one_step",
+      "spike_at_median": 0.25,
+      "spike_percentile": 63.21636603564548,
+      "spike_at_menu_middle": 0.0
+    }
+  },
+  "exp1_centre_groups": {
+    "written": {
+      "templates": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "X1",
+        "X2"
+      ],
+      "spike_at_median": 1.0
+    },
+    "one_step": {
+      "templates": [
+        "I1",
+        "I3",
+        "I4",
+        "I5",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "X3",
+        "X4",
+        "X5"
+      ],
+      "spike_at_median": 0.873529411764706
+    },
+    "physics": {
+      "templates": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "I2",
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "spike_at_median": 0.18124999999999997
+    },
+    "levels": {
+      "templates": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5"
+      ],
+      "spike_at_median": 0.85
+    }
+  },
+  "flat_guess": {
+    "B": {
+      "jev": 0.2853282026606562,
+      "flat": 0.4072432223847297
+    },
+    "E": {
+      "jev": 0.49177454237711404,
+      "flat": 0.5952392625510525
+    },
+    "G": {
+      "jev": 0.4993135462295876,
+      "flat": 0.541260983222736
+    },
+    "I": {
+      "jev": 0.6745863857101068,
+      "flat": 0.713127932586143
+    },
+    "L": {
+      "jev": 0.4361034758250187,
+      "flat": 0.5515342186610777
+    },
+    "M": {
+      "jev": 0.3651412017672203,
+      "flat": 0.520227624555016
+    },
+    "P": {
+      "jev": 0.6544937830942645,
+      "flat": 0.634952004215997
+    },
+    "R": {
+      "jev": 0.4393322316626806,
+      "flat": 0.5126392626684502
+    },
+    "U": {
+      "jev": 0.7715414090876253,
+      "flat": 0.38871343010669096
+    },
+    "X": {
+      "jev": 0.5651181659410323,
+      "flat": 0.5909062970392148
+    },
+    "all": {
+      "jev": 0.5182732944355306,
+      "flat": 0.5455844237991109
+    }
+  },
+  "exp6_menu": {
+    "0": {
+      "truth_weight": 0.9866238083847622,
+      "truth_se": 0.00636324900222194,
+      "window_weight": 0.011194920028791619,
+      "window_se": 0.00515349783285268
+    },
+    "1": {
+      "truth_weight": 1.0316067629890369,
+      "truth_se": 0.018846755200109443,
+      "window_weight": -0.0020941438138547793,
+      "window_se": 0.007119731027618621
+    },
+    "2": {
+      "truth_weight": 0.9979047666300456,
+      "truth_se": 0.0748385988903688,
+      "window_weight": 0.0932613098163531,
+      "window_se": 0.05022136393961917
+    },
+    "3": {
+      "truth_weight": 0.9084781494251,
+      "truth_se": 0.055692992227314754,
+      "window_weight": 0.11502913523300336,
+      "window_se": 0.06028371395755281
+    },
+    "4": {
+      "truth_weight": 0.9910355622786706,
+      "truth_se": 0.01051937913950335,
+      "window_weight": 0.02390816243551605,
+      "window_se": 0.008927064590637605
+    },
+    "5": {
+      "truth_weight": 0.9224013577645203,
+      "truth_se": 0.04183830114816636,
+      "window_weight": 0.09199156717619267,
+      "window_se": 0.0399766809971261
+    },
+    "6": {
+      "truth_weight": 0.9490283857309737,
+      "truth_se": 0.03786955253971449,
+      "window_weight": 0.06430084950446051,
+      "window_se": 0.013588469352944868
+    },
+    "7": {
+      "truth_weight": 0.7414275135623265,
+      "truth_se": 0.15369877525236988,
+      "window_weight": 0.3315529165829118,
+      "window_se": 0.04993598477027278
+    },
+    "8": {
+      "truth_weight": 0.6760391937854583,
+      "truth_se": 0.0811708852207884,
+      "window_weight": 0.18427317181261832,
+      "window_se": 0.03586824882082565
+    },
+    "9": {
+      "truth_weight": 0.7286843651026991,
+      "truth_se": 0.10684009608324754,
+      "window_weight": 0.1254558518103691,
+      "window_se": 0.04827242391622143
+    }
+  }
+}

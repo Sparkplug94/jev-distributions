@@ -1,0 +1,77 @@
+{
+  "case_id": "L5_d17",
+  "request_sha256": "186d979f75874dda48c3e1587aef1d9a21218dba816cdcabb3c9b964fb205bfb",
+  "timestamp": "2026-10-01T17:36:38.677806+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 21.9 to 24.1",
+        "confidence": 0.21,
+        "probabilities": {
+          "from 5.78 to 6.36": 0.01,
+          "from 38.9 to 42.8": 0.01,
+          "from 179 to 197": 0.02,
+          "from 288 to 317": 0.01,
+          "from 21.9 to 24.1": 0.24000000000000002,
+          "from 162 to 179": 0.01,
+          "from 122 to 134": 0.01,
+          "from 238 to 262": 0.01,
+          "from 3.95 to 4.34": 0.0,
+          "from 56.9 to 62.6": 0.01,
+          "from 134 to 148": 0.01,
+          "from 262 to 288": 0.01,
+          "from 101 to 111": 0.02,
+          "from 35.3 to 38.9": 0.02,
+          "from 51.8 to 56.9": 0.02,
+          "from 32.1 to 35.3": 0.01,
+          "from 29.2 to 32.1": 0.02,
+          "from 5.25 to 5.78": 0.0,
+          "below 3.59": 0.0,
+          "348 or more": 0.01,
+          "from 16.5 to 18.1": 0.01,
+          "from 68.9 to 75.8": 0.04,
+          "from 216 to 238": 0.060000000000000005,
+          "from 42.8 to 47": 0.01,
+          "from 75.8 to 83.3": 0.01,
+          "from 148 to 162": 0.01,
+          "from 4.34 to 4.78": 0.01,
+          "from 83.3 to 91.7": 0.02,
+          "from 47 to 51.8": 0.02,
+          "from 13.6 to 15": 0.0,
+          "from 4.78 to 5.25": 0.0,
+          "from 15 to 16.5": 0.0,
+          "from 10.2 to 11.3": 0.0,
+          "from 11.3 to 12.4": 0.02,
+          "from 9.31 to 10.2": 0.01,
+          "from 3.59 to 3.95": 0.0,
+          "from 20 to 21.9": 0.19,
+          "from 18.1 to 20": 0.0,
+          "from 317 to 348": 0.01,
+          "from 8.46 to 9.31": 0.01,
+          "from 91.7 to 101": 0.01,
+          "from 12.4 to 13.6": 0.0,
+          "from 26.6 to 29.2": 0.01,
+          "from 6.36 to 6.99": 0.01,
+          "from 197 to 216": 0.02,
+          "from 6.99 to 7.69": 0.01,
+          "from 7.69 to 8.46": 0.02,
+          "from 111 to 122": 0.01,
+          "from 62.6 to 68.9": 0.01,
+          "from 24.1 to 26.6": 0.02
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1086,
+      "output_tokens": 876
+    }
+  },
+  "latency_seconds": 0.1796145411208272,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

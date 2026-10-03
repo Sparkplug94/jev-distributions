@@ -1,0 +1,77 @@
+{
+  "case_id": "E2_d15",
+  "request_sha256": "1fd8b415259b0b4e05106056662dabb83ddd6050967d31db68c40ac44d5b5916",
+  "timestamp": "2026-09-30T11:55:57.790595+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 60 to 66 meV",
+        "confidence": 0.15,
+        "probabilities": {
+          "from 108 to 114 meV": 0.02,
+          "from 210 to 216 meV": 0.01,
+          "from 282 to 288 meV": 0.0,
+          "from 192 to 198 meV": 0.01,
+          "from 168 to 174 meV": 0.01,
+          "from 258 to 264 meV": 0.01,
+          "from 240 to 246 meV": 0.01,
+          "from 12 to 18 meV": 0.02,
+          "from 66 to 72 meV": 0.01,
+          "from 48 to 54 meV": 0.02,
+          "from 0 to 6 meV": 0.07,
+          "from 132 to 138 meV": 0.01,
+          "from 174 to 180 meV": 0.01,
+          "from 156 to 162 meV": 0.01,
+          "from 246 to 252 meV": 0.02,
+          "from 270 to 276 meV": 0.01,
+          "from 84 to 90 meV": 0.01,
+          "from 138 to 144 meV": 0.01,
+          "from 42 to 48 meV": 0.02,
+          "from 144 to 150 meV": 0.02,
+          "from 288 to 294 meV": 0.01,
+          "from 72 to 78 meV": 0.02,
+          "from 186 to 192 meV": 0.01,
+          "from 222 to 228 meV": 0.01,
+          "294 meV or more": 0.04,
+          "from 60 to 66 meV": 0.15,
+          "from 264 to 270 meV": 0.01,
+          "from 24 to 30 meV": 0.03,
+          "from 204 to 210 meV": 0.01,
+          "from 90 to 96 meV": 0.02,
+          "from 96 to 102 meV": 0.02,
+          "from 54 to 60 meV": 0.07,
+          "from 198 to 204 meV": 0.01,
+          "from 120 to 126 meV": 0.01,
+          "from 114 to 120 meV": 0.01,
+          "from 78 to 84 meV": 0.01,
+          "from 102 to 108 meV": 0.01,
+          "from 36 to 42 meV": 0.06,
+          "from 228 to 234 meV": 0.01,
+          "from 18 to 24 meV": 0.02,
+          "from 180 to 186 meV": 0.02,
+          "from 30 to 36 meV": 0.04,
+          "from 162 to 168 meV": 0.01,
+          "from 234 to 240 meV": 0.01,
+          "from 252 to 258 meV": 0.01,
+          "from 6 to 12 meV": 0.02,
+          "from 150 to 156 meV": 0.02,
+          "from 126 to 132 meV": 0.0,
+          "from 276 to 282 meV": 0.01,
+          "from 216 to 222 meV": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1121,
+      "output_tokens": 885
+    }
+  },
+  "latency_seconds": 0.14932745799887925,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

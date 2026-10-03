@@ -1,0 +1,37 @@
+{
+  "case_id": "U2_d19",
+  "request_sha256": "dae84fd9f34efc10624899cd7e33da61f4bf23511eb52101c1d1d63756f97e8a",
+  "timestamp": "2026-09-30T12:03:01.659512+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "family": {
+        "type": "choice",
+        "choice": "Uniform",
+        "confidence": 0.98,
+        "probabilities": {
+          "Rayleigh": 0.0,
+          "Boltzmann (discrete energy levels)": 0.01,
+          "Binomial": 0.0,
+          "Lorentzian (Cauchy)": 0.0,
+          "Poisson": 0.0,
+          "Exponential": 0.0,
+          "Uniform": 0.98,
+          "Gaussian (normal)": 0.01,
+          "Gamma": 0.0,
+          "Maxwell speed": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 413,
+      "output_tokens": 113
+    }
+  },
+  "latency_seconds": 0.19073529192246497,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

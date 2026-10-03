@@ -1,0 +1,31 @@
+{
+  "case_id": "B2_d12",
+  "request_sha256": "e1d1ef0e03b41a66d4adb650ce315dd923492230a226868d307fe11907ffd794",
+  "timestamp": "2026-09-30T11:55:52.014963+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "The level at 0 meV",
+        "confidence": 0.59,
+        "probabilities": {
+          "The level at 115 meV": 0.17,
+          "The level at 225.93 meV": 0.05,
+          "The level at 0 meV": 0.69,
+          "The level at 193.39 meV": 0.09
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 394,
+      "output_tokens": 87
+    }
+  },
+  "latency_seconds": 0.12511195801198483,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "L8_d02",
+  "request_sha256": "1eb368704a618e4bf853d57ce8a9e6805eb16be9ab94bdadd15dc4cb9f8a25ac",
+  "timestamp": "2026-10-01T17:36:40.206995+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 1510 to 1660",
+        "confidence": 0.03,
+        "probabilities": {
+          "from 78.7 to 86.5": 0.01,
+          "from 6940 to 7630": 0.01,
+          "from 115 to 127": 0.01,
+          "from 1660 to 1830": 0.04,
+          "from 127 to 139": 0.03,
+          "from 185 to 204": 0.03,
+          "from 1370 to 1510": 0.02,
+          "from 153 to 169": 0.01,
+          "from 224 to 247": 0.01,
+          "from 775 to 852": 0.03,
+          "from 582 to 640": 0.02,
+          "below 78.7": 0.01,
+          "from 6310 to 6940": 0.01,
+          "from 2430 to 2670": 0.02,
+          "from 95.2 to 105": 0.01,
+          "from 1250 to 1370": 0.060000000000000005,
+          "from 139 to 153": 0.01,
+          "from 5210 to 5730": 0.01,
+          "from 5730 to 6310": 0.02,
+          "from 937 to 1030": 0.060000000000000005,
+          "from 1130 to 1250": 0.03,
+          "from 3240 to 3560": 0.02,
+          "from 299 to 329": 0.02,
+          "from 437 to 481": 0.02,
+          "from 272 to 299": 0.01,
+          "from 2010 to 2210": 0.02,
+          "from 2210 to 2430": 0.01,
+          "from 169 to 185": 0.02,
+          "from 1030 to 1130": 0.03,
+          "from 105 to 115": 0.01,
+          "from 1510 to 1660": 0.060000000000000005,
+          "from 3560 to 3920": 0.01,
+          "from 247 to 272": 0.02,
+          "7630 or more": 0.02,
+          "from 4310 to 4740": 0.01,
+          "from 852 to 937": 0.02,
+          "from 3920 to 4310": 0.02,
+          "from 4740 to 5210": 0.01,
+          "from 2670 to 2940": 0.02,
+          "from 398 to 437": 0.02,
+          "from 86.5 to 95.2": 0.02,
+          "from 1830 to 2010": 0.03,
+          "from 704 to 775": 0.02,
+          "from 2940 to 3240": 0.01,
+          "from 640 to 704": 0.02,
+          "from 329 to 361": 0.02,
+          "from 361 to 398": 0.02,
+          "from 204 to 224": 0.01,
+          "from 481 to 529": 0.01,
+          "from 529 to 582": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1099,
+      "output_tokens": 868
+    }
+  },
+  "latency_seconds": 0.1343844998627901,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

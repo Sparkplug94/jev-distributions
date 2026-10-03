@@ -1,0 +1,77 @@
+{
+  "case_id": "G3_d11",
+  "request_sha256": "6d575127436265698d6e8873c3b06385c27d6779fe4092faf7ee23c8ccd10c8f",
+  "timestamp": "2026-09-30T11:55:46.885669+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 0 to 2.5 nm",
+        "confidence": 0.21,
+        "probabilities": {
+          "from -5 to -2.5 nm": 0.03,
+          "below -60 nm": 0.01,
+          "from -60 to -57.5 nm": 0.01,
+          "from 15 to 17.5 nm": 0.01,
+          "from -55 to -52.5 nm": 0.01,
+          "from -52.5 to -50 nm": 0.01,
+          "from 35 to 37.5 nm": 0.01,
+          "from -37.5 to -35 nm": 0.01,
+          "from -2.5 to 0 nm": 0.19999999999999998,
+          "from 0 to 2.5 nm": 0.22,
+          "from 52.5 to 55 nm": 0.01,
+          "from -15 to -12.5 nm": 0.01,
+          "from 47.5 to 50 nm": 0.01,
+          "from 42.5 to 45 nm": 0.01,
+          "from -40 to -37.5 nm": 0.01,
+          "from 5 to 7.5 nm": 0.02,
+          "from -47.5 to -45 nm": 0.01,
+          "from 57.5 to 60 nm": 0.01,
+          "from 32.5 to 35 nm": 0.01,
+          "from 22.5 to 25 nm": 0.01,
+          "from -50 to -47.5 nm": 0.01,
+          "from 25 to 27.5 nm": 0.01,
+          "from 12.5 to 15 nm": 0.019999999999999997,
+          "60 nm or more": 0.01,
+          "from -27.5 to -25 nm": 0.01,
+          "from -32.5 to -30 nm": 0.01,
+          "from -10 to -7.5 nm": 0.01,
+          "from -45 to -42.5 nm": 0.01,
+          "from 20 to 22.5 nm": 0.019999999999999997,
+          "from -20 to -17.5 nm": 0.01,
+          "from 37.5 to 40 nm": 0.01,
+          "from -57.5 to -55 nm": 0.01,
+          "from -42.5 to -40 nm": 0.01,
+          "from 30 to 32.5 nm": 0.02,
+          "from 7.5 to 10 nm": 0.01,
+          "from -7.5 to -5 nm": 0.01,
+          "from 2.5 to 5 nm": 0.02,
+          "from -30 to -27.5 nm": 0.01,
+          "from -12.5 to -10 nm": 0.01,
+          "from 27.5 to 30 nm": 0.01,
+          "from 40 to 42.5 nm": 0.01,
+          "from -22.5 to -20 nm": 0.01,
+          "from -17.5 to -15 nm": 0.01,
+          "from 10 to 12.5 nm": 0.01,
+          "from -35 to -32.5 nm": 0.02,
+          "from 45 to 47.5 nm": 0.01,
+          "from 17.5 to 20 nm": 0.02,
+          "from 50 to 52.5 nm": 0.01,
+          "from 55 to 57.5 nm": 0.01,
+          "from -25 to -22.5 nm": 0.02
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1131,
+      "output_tokens": 849
+    }
+  },
+  "latency_seconds": 0.13782916695345193,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

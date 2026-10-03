@@ -1,0 +1,77 @@
+{
+  "case_id": "E3_d02",
+  "request_sha256": "35eab84e6843f297782a096c3c3c508ccd1f813647ce30035fedd10748047082",
+  "timestamp": "2026-09-30T11:55:58.032446+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 0 to 5 meV",
+        "confidence": 0.21,
+        "probabilities": {
+          "from 40 to 45 meV": 0.11,
+          "from 70 to 75 meV": 0.01,
+          "from 225 to 230 meV": 0.01,
+          "from 105 to 110 meV": 0.01,
+          "from 220 to 225 meV": 0.01,
+          "245 meV or more": 0.04,
+          "from 145 to 150 meV": 0.01,
+          "from 110 to 115 meV": 0.01,
+          "from 30 to 35 meV": 0.04,
+          "from 85 to 90 meV": 0.0,
+          "from 165 to 170 meV": 0.01,
+          "from 35 to 40 meV": 0.04,
+          "from 120 to 125 meV": 0.01,
+          "from 130 to 135 meV": 0.01,
+          "from 190 to 195 meV": 0.01,
+          "from 5 to 10 meV": 0.03,
+          "from 20 to 25 meV": 0.05,
+          "from 115 to 120 meV": 0.01,
+          "from 15 to 20 meV": 0.02,
+          "from 80 to 85 meV": 0.0,
+          "from 175 to 180 meV": 0.01,
+          "from 95 to 100 meV": 0.01,
+          "from 140 to 145 meV": 0.01,
+          "from 90 to 95 meV": 0.01,
+          "from 60 to 65 meV": 0.01,
+          "from 75 to 80 meV": 0.01,
+          "from 200 to 205 meV": 0.01,
+          "from 240 to 245 meV": 0.0,
+          "from 65 to 70 meV": 0.01,
+          "from 25 to 30 meV": 0.04,
+          "from 0 to 5 meV": 0.23,
+          "from 125 to 130 meV": 0.01,
+          "from 100 to 105 meV": 0.01,
+          "from 155 to 160 meV": 0.01,
+          "from 205 to 210 meV": 0.01,
+          "from 235 to 240 meV": 0.0,
+          "from 160 to 165 meV": 0.01,
+          "from 55 to 60 meV": 0.01,
+          "from 170 to 175 meV": 0.0,
+          "from 185 to 190 meV": 0.0,
+          "from 50 to 55 meV": 0.02,
+          "from 150 to 155 meV": 0.01,
+          "from 135 to 140 meV": 0.01,
+          "from 215 to 220 meV": 0.0,
+          "from 230 to 235 meV": 0.01,
+          "from 210 to 215 meV": 0.01,
+          "from 180 to 185 meV": 0.01,
+          "from 195 to 200 meV": 0.01,
+          "from 45 to 50 meV": 0.02,
+          "from 10 to 15 meV": 0.05
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1113,
+      "output_tokens": 877
+    }
+  },
+  "latency_seconds": 0.21623499994166195,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

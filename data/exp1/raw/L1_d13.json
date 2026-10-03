@@ -1,0 +1,77 @@
+{
+  "case_id": "L1_d13",
+  "request_sha256": "69a36792be1edc1eb8626af9ec15b7401a50061eaea7b5a98f064da029a01705",
+  "timestamp": "2026-09-30T11:55:48.799824+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "answer": {
+        "type": "choice",
+        "choice": "from 0 to 3 MHz",
+        "confidence": 0.15,
+        "probabilities": {
+          "from 15 to 18 MHz": 0.02,
+          "from -42 to -39 MHz": 0.02,
+          "from 45 to 48 MHz": 0.01,
+          "from 51 to 54 MHz": 0.01,
+          "from -39 to -36 MHz": 0.01,
+          "below -72 MHz": 0.01,
+          "from -33 to -30 MHz": 0.01,
+          "from -27 to -24 MHz": 0.01,
+          "from 42 to 45 MHz": 0.01,
+          "from 33 to 36 MHz": 0.01,
+          "from -57 to -54 MHz": 0.01,
+          "from -63 to -60 MHz": 0.01,
+          "from -18 to -15 MHz": 0.01,
+          "from -66 to -63 MHz": 0.01,
+          "from 18 to 21 MHz": 0.01,
+          "from 69 to 72 MHz": 0.01,
+          "from 60 to 63 MHz": 0.01,
+          "from -45 to -42 MHz": 0.01,
+          "from -48 to -45 MHz": 0.01,
+          "from 21 to 24 MHz": 0.01,
+          "from 27 to 30 MHz": 0.02,
+          "72 MHz or more": 0.05,
+          "from -24 to -21 MHz": 0.01,
+          "from -6 to -3 MHz": 0.03,
+          "from 63 to 66 MHz": 0.01,
+          "from 24 to 27 MHz": 0.01,
+          "from -21 to -18 MHz": 0.01,
+          "from -51 to -48 MHz": 0.01,
+          "from 48 to 51 MHz": 0.01,
+          "from 9 to 12 MHz": 0.04,
+          "from 3 to 6 MHz": 0.02,
+          "from -9 to -6 MHz": 0.03,
+          "from -36 to -33 MHz": 0.01,
+          "from -12 to -9 MHz": 0.03,
+          "from -3 to 0 MHz": 0.16,
+          "from -69 to -66 MHz": 0.01,
+          "from -60 to -57 MHz": 0.01,
+          "from -15 to -12 MHz": 0.02,
+          "from 57 to 60 MHz": 0.01,
+          "from 36 to 39 MHz": 0.01,
+          "from 0 to 3 MHz": 0.17,
+          "from 54 to 57 MHz": 0.01,
+          "from 6 to 9 MHz": 0.03,
+          "from 39 to 42 MHz": 0.01,
+          "from 30 to 33 MHz": 0.01,
+          "from -72 to -69 MHz": 0.01,
+          "from 66 to 69 MHz": 0.01,
+          "from 12 to 15 MHz": 0.0,
+          "from -30 to -27 MHz": 0.01,
+          "from -54 to -51 MHz": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 1012,
+      "output_tokens": 751
+    }
+  },
+  "latency_seconds": 0.201648166985251,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

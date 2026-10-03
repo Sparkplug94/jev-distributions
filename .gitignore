@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Generated locally, not tracked: rebuild with the commands in README.md.
+# Figures are tracked as PNG only.
+*.pdf
+*.svg
+gallery/*.html
+previews/

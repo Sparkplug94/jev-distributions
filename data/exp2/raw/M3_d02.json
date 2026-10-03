@@ -1,0 +1,37 @@
+{
+  "case_id": "M3_d02",
+  "request_sha256": "c5969a1d98865af0a41ac6f137672e3ebc441d8e926192d1c1c5c778c65e4c0c",
+  "timestamp": "2026-09-30T12:02:44.999386+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "family": {
+        "type": "choice",
+        "choice": "Maxwell speed",
+        "confidence": 0.99,
+        "probabilities": {
+          "Rayleigh": 0.0,
+          "Gamma": 0.0,
+          "Poisson": 0.0,
+          "Binomial": 0.0,
+          "Maxwell speed": 0.99,
+          "Boltzmann (discrete energy levels)": 0.0,
+          "Uniform": 0.0,
+          "Exponential": 0.0,
+          "Lorentzian (Cauchy)": 0.0,
+          "Gaussian (normal)": 0.01
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 433,
+      "output_tokens": 115
+    }
+  },
+  "latency_seconds": 0.11645029205828905,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

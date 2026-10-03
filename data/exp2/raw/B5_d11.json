@@ -1,0 +1,37 @@
+{
+  "case_id": "B5_d11",
+  "request_sha256": "b27e6740720c01c85cb71cd5bcc5f53375bf8adfb5774b945c0f2576b09871e1",
+  "timestamp": "2026-09-30T12:02:43.642179+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "family": {
+        "type": "choice",
+        "choice": "Boltzmann (discrete energy levels)",
+        "confidence": 1.0,
+        "probabilities": {
+          "Gamma": 0.0,
+          "Maxwell speed": 0.0,
+          "Rayleigh": 0.0,
+          "Exponential": 0.0,
+          "Uniform": 0.0,
+          "Binomial": 0.0,
+          "Gaussian (normal)": 0.0,
+          "Poisson": 0.0,
+          "Boltzmann (discrete energy levels)": 1.0,
+          "Lorentzian (Cauchy)": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 471,
+      "output_tokens": 121
+    }
+  },
+  "latency_seconds": 0.18780299997888505,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}

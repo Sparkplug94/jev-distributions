@@ -1,0 +1,37 @@
+{
+  "case_id": "G2_d17",
+  "request_sha256": "f448d11e206ba14c8367763cefdb5be177afc3b08788fa677b89b2f1f1086897",
+  "timestamp": "2026-09-30T12:02:36.632551+00:00",
+  "response": {
+    "model": "jev-1.13.0",
+    "answers": {
+      "family": {
+        "type": "choice",
+        "choice": "Gaussian (normal)",
+        "confidence": 0.99,
+        "probabilities": {
+          "Gaussian (normal)": 0.99,
+          "Exponential": 0.0,
+          "Rayleigh": 0.0,
+          "Poisson": 0.0,
+          "Uniform": 0.0,
+          "Maxwell speed": 0.01,
+          "Gamma": 0.0,
+          "Binomial": 0.0,
+          "Lorentzian (Cauchy)": 0.0,
+          "Boltzmann (discrete energy levels)": 0.0
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 434,
+      "output_tokens": 117
+    }
+  },
+  "latency_seconds": 0.2681574580492452,
+  "attempts": [
+    {
+      "status": 200
+    }
+  ]
+}
